@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": [
+    "hkg1"
+  ],
+  "functions": {
+    "api/market.js": {
+      "maxDuration": 25
+    }
+  }
+}
