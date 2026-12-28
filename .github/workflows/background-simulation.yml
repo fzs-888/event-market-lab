@@ -1,0 +1,55 @@
+name: Background index simulation
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/background-simulation.yml'
+      - 'scripts/strategy.cjs'
+      - 'scripts/simulate.cjs'
+      - 'scripts/test.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: market-lab-background-simulation
+  cancel-in-progress: false
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: simulation-data
+          path: simulation-data
+      - name: Check strategy and settlement
+        run: node scripts/test.cjs
+      - name: Cache key
+        id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: .market-cache
+          key: market-index-v1-${{ steps.day.outputs.date }}
+          restore-keys: market-index-v1-
+      - name: Run fixed-rule chronological index simulation
+        run: node scripts/simulate.cjs simulation-data
+      - name: Publish background results
+        working-directory: simulation-data
+        run: |
+          git config user.name "market-lab[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger.json simulation.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update background simulation results"
+            git push origin HEAD:simulation-data
+          fi
+      - name: Remove obsolete local archive cache files
+        if: always()
+        run: |
+          if [ -d .market-cache ]; then find .market-cache -type f -mtime +36 -delete; fi
