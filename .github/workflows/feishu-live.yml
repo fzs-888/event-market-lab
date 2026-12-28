@@ -1,0 +1,40 @@
+name: Feishu fresh signal monitor
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/feishu-live.yml'
+      - 'scripts/notify-live.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: market-lab-feishu-notify
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: notification-data
+          path: notification-data
+      - name: Check valid upcoming simulation signals
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          FEISHU_SIGNING_SECRET: ${{ secrets.FEISHU_SIGNING_SECRET }}
+        run: node scripts/notify-live.cjs notification-data
+      - name: Save notification status and deduplication state
+        working-directory: notification-data
+        run: |
+          git config user.name "market-lab[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f notification-status.json ]; then git add notification-status.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Feishu signal monitor status"
+            git push origin HEAD:notification-data
+          fi
