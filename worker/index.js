@@ -28,7 +28,7 @@ function response(body,status=200){return new Response(JSON.stringify(body),{sta
 async function cached(url,key,ttl,loader,ctx){
  const cacheUrl=new URL("/__cached_market_data",url.origin);cacheUrl.searchParams.set("k",key);
  const cacheKey=new Request(cacheUrl.toString(),{method:"GET"});
- const cache=globalThis.caches?.default;
+ const cache=Reflect.get(globalThis, 'caches')?.default;
  if(cache){try{const hit=await cache.match(cacheKey);if(hit)return await hit.json()}catch{}}
  const inflightKey=url.origin+"|"+key;if(inflight.has(inflightKey))return inflight.get(inflightKey);
  const job=Promise.resolve().then(loader).then(value=>{
