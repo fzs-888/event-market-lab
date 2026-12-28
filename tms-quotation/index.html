@@ -209,7 +209,7 @@ function ruleList(f){return f.rows.flatMap(row=>row.rules.map(r=>({...r,origin:r
 function issues(f){
  if(!f||!f.rows.length)return ['尚未识别有效线路'];
  let errs=[],seen=new Set(),missing=0,missingUnit=0,missingMeasure=0,missingPlace=0;
- f.d.errors.filter(x=>!/报价须为非负数|价格为空或不合法|缺少发货地|缺少计费单位|请补充计费单位/.test(x.message)).forEach(e=>errs.push(addr(e.r,e.c)+' '+e.message));
+ f.d.errors.filter(x=>!/报价须为非负数|价格为空或不合法|缺少发货地|缺少计费单位|请补充计费单位|请补充续重单位/.test(x.message)).forEach(e=>errs.push(addr(e.r,e.c)+' '+e.message));
  let ts=tiers(f);if(f.d.type==='tier'){for(let j=1;j<ts.length;j++)if(ts[j].start<ts[j-1].end)errs.push('报价区间重叠');}
  if(f.d.type==='weight'){if(!f.round)errs.push('请确认续重取整规则');if(!f.scope.trim())errs.push('请确认适用重量及超限规则');if(directions(f).some(d=>d.includes('逆'))&&!f.reverse)errs.push('请确认逆向线路匹配方式')}
  for(let x of ruleList(f)){
