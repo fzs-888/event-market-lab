@@ -1,0 +1,1 @@
+{"strategy":"v2-walk-forward-1","startedAt":1798455480000,"next":{"BTCUSDT":1798455480000,"ETHUSDT":1798455480000},"evaluated":{"BTCUSDT":0,"ETHUSDT":0},"errors":{"BTCUSDT":"2026-12-28 指数暂不可用（HTTP 451）","ETHUSDT":"2026-12-28 指数暂不可用（实时指数 REST 受限或限流；等待官方日归档）"},"records":[],"checkedAt":1798455599101}
