@@ -33,7 +33,7 @@ async function getBars(s,iv){
 function candidate(s,h,a,c,q,now){
  if(!a||!c||!quoteFresh(q,s,now))return null;
  const b=a.lastTime+1,entryAt=b+MIN;
- if(b>now||now+1500>=entryAt||b%MS[h.main]||c.lastTime+1!==Math.floor(now/MS[h.context])*MS[h.context]||now-a.asOf<0||now-c.asOf<0||now-a.asOf>20000||now-c.asOf>20000)return null;
+ if(b>now||now+11000>=entryAt||b%MS[h.main]||c.lastTime+1!==Math.floor(now/MS[h.context])*MS[h.context]||now-a.asOf<0||now-c.asOf<0||now-a.asOf>20000||now-c.asOf>20000)return null;
  const sig=strategySignal(a,c);
  if(!sig.direction)return null;
  return {id:[s,h.key,entryAt].join('|'),symbol:s,horizon:h.key,direction:sig.direction>0?'up':'down',price:Number(q.indexPrice),entryAt,expiresAt:entryAt+DURATION[h.key],samples:0};
@@ -67,7 +67,7 @@ async function main(){
    for(const h of due){
     checked++;
     const x=candidate(s,h,a[h.main],a[h.context],quote,Date.now());
-    if(!x||state.sent[x.id]||Date.now()+1500>=x.entryAt)continue;
+    if(!x||state.sent[x.id]||Date.now()+11000>=x.entryAt)continue;
     try{
      await sendFeishu(signalText(x));
      state.sent[x.id]=Date.now();state.lastMessage={symbol:s,horizon:h.key,direction:x.direction,entryAt:x.entryAt,sentAt:Date.now()};sent++;
