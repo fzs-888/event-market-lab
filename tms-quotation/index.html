@@ -163,7 +163,7 @@ const parts=x=>String(x??'').split(/[、，,；;\n]/).map(clean).filter(Boolean)
 const modes={tier:'区间固定价',weight:'首重 + 续重',flat:'路线一口价',unsupported:'待识别'};
 let data=[],active=0,query='',origin='',page=1,showRaw=false,fileName='',timer,token=0;
 const cur=()=>data[active];
-function selectedCarriers(){return $('#std-carrier input:checked').map(el=>el.value)}
+function selectedCarriers(){return $$('#std-carrier input:checked').map(el=>el.value)}
 function syncCarriers(){let v=selectedCarriers(),t=$('#std-carrier-text');t.textContent=v.length?v.join('、'):'请选择承运商';t.title=v.join('、')}
 function uploadStatus(state,name,detail){let card=$('#std-upload-card');card.dataset.uploadState=state;$('#std-file-name').textContent=name;$('#std-file-detail').textContent=detail;$('#std-upload-icon').textContent=state==='success'?'✓':state==='error'?'!':state==='loading'?'…':'↑';$('#std-upload-action').hidden=state==='empty'||state==='loading';$('#std-upload-action').textContent=state==='error'?'重新上传':'更换文件'}
 function toast(t){let el=$('#std-toast');el.textContent=t;el.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>el.classList.remove('show'),3000)}
@@ -294,7 +294,7 @@ $('#std-parse').onclick=paste;$('#std-load-example').onclick=()=>{const sample=D
 $('#std-download-template').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(TEMPLATE),c=>c.charCodeAt(0))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='报价演示参考模板.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('#smart-manual').onclick=openManual;$('#smart-origin').onchange=e=>{origin=e.target.value;page=1;renderRows()};$('#smart-search').oninput=e=>{query=e.target.value;page=1;renderRows()};$('#smart-raw').onclick=()=>{showRaw=!showRaw;render()};$('#smart-export').onclick=exportRows;$('#smart-continue').onclick=()=>$('#std-rule').scrollIntoView({behavior:'smooth',block:'start'});
 ['#std-quote-name','#std-product','#std-from','#std-to'].forEach(q=>$(q).oninput=update);
-$('#std-carrier input').forEach(el=>el.onchange=()=>{syncCarriers();update()});
+$$('#std-carrier input').forEach(el=>el.onchange=()=>{syncCarriers();update()});
 document.addEventListener('click',e=>{if(!$('#std-carrier').contains(e.target))$('#std-carrier').open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#std-carrier').open=false});
 $('#std-publish-button').onclick=()=>save(true);$('#std-save-draft').onclick=$('#std-save-publish').onclick=()=>save(false);
