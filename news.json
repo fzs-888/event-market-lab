@@ -1,24 +1,94 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-29T11:13:13.730570+00:00",
+  "checkedAt": "2026-12-29T18:56:54.303821+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2026-12-29T11:13:13.730570+00:00",
+      "lastSuccessAt": "2026-12-29T18:56:54.303821+00:00",
       "count": 15
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2026-12-29T11:13:13.730570+00:00",
+      "lastSuccessAt": "2026-12-29T18:56:54.303821+00:00",
       "count": 30
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2026-12-29T11:13:13.730570+00:00",
+      "lastSuccessAt": "2026-12-29T18:56:54.303821+00:00",
       "count": 0
     }
   },
   "items": [
+    {
+      "source": "Cointelegraph",
+      "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+      "url": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T17:41:49+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+      "url": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T16:52:31+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
+      "url": "https://www.coindesk.com/tech/2026/12/29/zcash-unveils-hinoki-upgrade-to-further-protect-private-payments-from-quantum-computers",
+      "publishedAt": "2026-12-29T15:36:05+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
+      "url": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T15:00:00+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
+      "url": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T13:46:45+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T13:28:28+00:00",
+      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Kazakhstan starts adding locally mined bitcoin to state crypto reserve",
+      "url": "https://www.coindesk.com/markets/2026/12/29/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve",
+      "publishedAt": "2026-12-29T12:58:52+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
+      "url": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T12:51:46+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
+      "url": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-29T12:11:54+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "USDT's share of the crypto market hits a record streak and that's a bad sign for bitcoin",
+      "url": "https://www.coindesk.com/markets/2026/12/29/usdt-s-share-of-the-crypto-market-hits-a-record-streak-and-that-s-a-bad-sign-for-bitcoin",
+      "publishedAt": "2026-12-29T11:15:28+00:00",
+      "firstSeenAt": "2026-12-29T18:56:54.303821+00:00"
+    },
     {
       "source": "Cointelegraph",
       "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
@@ -94,13 +164,6 @@
       "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
       "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-29T00:20:45+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T21:59:07+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     },
     {
@@ -311,27 +374,6 @@
       "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
       "url": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-27T12:00:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "US crypto regulation: The year in review and what’s at stake in 2027",
-      "url": "https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-26T18:00:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds",
-      "url": "https://www.coindesk.com/markets/2026/12/26/bitcoin-s-santa-rally-reputation-is-mostly-a-myth-an-11-year-review-finds",
-      "publishedAt": "2026-12-26T17:30:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "AI models built to catch bitcoin criminals look far better on paper than they are",
-      "url": "https://www.coindesk.com/tech/2026/12/23/ai-models-built-to-catch-bitcoin-criminals-look-far-better-on-paper-than-they-are",
-      "publishedAt": "2026-12-26T12:30:00+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     }
   ]
