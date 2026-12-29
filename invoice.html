@@ -28,6 +28,18 @@ p{color:#8b8983;line-height:1.6}
 .amount{font-size:32px;font-weight:600;margin:8px 0}
 .tag{background:#f5eddc;color:#97783f;border-radius:5px;padding:4px 7px;font-size:11px}
 .tag.grey{background:#eeeeea;color:#8b8983}
+.tag.error{background:#f8e5e2;color:#b54b40}
+.secondary{background:#eeeae1;color:#625137;width:100%;font-weight:600;margin-top:8px}
+.copy{padding:2px 6px;margin-left:6px;font-size:11px;background:#f1eee6;color:#92743b;border-radius:4px}
+.field-tip{display:block;text-align:right;color:#999;font-size:11px;margin-top:-8px}
+.disabled{opacity:.48}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#252521;color:#fff;padding:8px 12px;border-radius:6px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+.success-page{text-align:center;padding-top:46px}
+.success-icon{width:64px;height:64px;line-height:64px;border-radius:50%;background:#eee4cb;color:#93753d;font-size:32px;margin:0 auto 14px}
+.success-page h2{font-size:26px;margin:6px 0}
+.success-amount{font-size:34px;font-weight:600;color:#a48243;margin:18px 0 4px}
+.success-page .card{text-align:left;margin-top:24px}
 .tip{background:#faf5e9;color:#917444;padding:12px;border-radius:8px;line-height:1.7;font-size:12px}
 button{border:0;cursor:pointer;font:inherit;border-radius:9px;padding:13px 20px;background:#eeeae1;color:#625137}
 .primary{background:#252521;color:#e8d3a4;width:100%;font-weight:600}
@@ -62,23 +74,25 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
   <div class="status"><span>9:41</span><span>▮▮▮ 5G ▰</span></div>
   <header><b onclick="show('list')">‹</b><span id="title">申请发票</span></header>
   <div id="app"></div>
+  <div id="toast" class="toast" role="status"></div>
 </div>
 <aside>
   <span class="tag">小程序 · 发票服务</span>
   <button onclick="switchTab(0)">① 待申请开票（上游推送）</button><br>
   <button onclick="show('list')">② 申请（多选订单）</button><br>
-  <button onclick="openRequest(requests[0].id)">③ 查看申请 / 发票回传</button><br>
-  <button onclick="simulate()">④ 模拟财务助手开票回传</button>
+  <button onclick="openRequest(requests[0].id)">③ 查看申请 / 发票结果</button><br>
+  <button onclick="simulate()">④ 模拟财务助手开票完成</button><br>
+  <button onclick="simulateFailure()">⑤ 模拟财务助手开票失败</button>
   <div class="card">
     <b>1. 交互说明</b>
     <p>上游推送待申请开票订单；小程序展示订单号、订单金额、商品票金额、服务费发票金额及商品/费用明细，金额只读。</p>
-    <p>用户可多选订单合并申请，填写抬头、税号、接收邮箱后一次提交，生成一条申请。所选订单的商品明细汇总为一张商品票，服务费汇总为一张服务费发票，共两张；用户不可编辑或手动拆分。</p>
-    <p>提交成功后显示「申请成功」，可查看申请详情或返回我的发票；不再向用户展示内部链路进度。申请推送财务助手后，财务助手按商品票、服务费发票分别开票并回传：开票状态、发票号、PDF 下载链接。小程序分别展示两张发票的回传结果，全部回传后申请显示「已开票」；失败可重试，成功单不重复开票。</p>
+    <p>用户可多选订单合并申请，仅限同一开票主体；填写抬头、税号、接收邮箱后一次提交，生成一条申请。所选订单的商品明细汇总为一张商品票，服务费汇总为一张服务费发票；服务费金额为 0 时不生成服务费发票。用户不可编辑或手动拆分。</p>
+    <p>提交成功后进入「申请成功」确认页，可查看申请详情或返回我的发票；不再向用户展示内部链路进度。财务助手按商品票、服务费发票分别开票，小程序展示「申请成功 / 开票中 / 已开票 / 开票失败」状态；全部开具后申请显示「已开票」，失败可重试，成功单不重复开票。</p>
   </div>
   <div class="card">
     <b>2. 数据交互</b>
     <p><b>上游 → 小程序（待申请订单）</b><br>订单号、订单金额、商品票实际开票金额、服务费发票实际开票金额；商品明细（商品名称、型号、规格、颜色、数量）；服务费说明；开票主体信息（主体名称、纳税人识别号）。</p>
-    <p><b>金额校验</b><br>订单金额必须等于「商品票金额 + 服务费票金额」。上游必须分别传入两张发票的实际开票金额，不能只传一个合计值；校验不通过时提示数据异常，不允许提交申请。</p>
+    <p><b>金额与主体校验</b><br>订单金额必须等于「商品票金额 + 服务费票金额」。上游必须分别传入两张发票的实际开票金额，不能只传一个合计值；校验不通过时提示数据异常，不允许提交申请。多订单合并时，开票主体名称及税号必须一致；服务费票金额为 0 时不生成服务费发票。</p>
     <p><b>小程序 → 财务助手（提交申请）</b><br>申请编号、订单号列表、抬头类型、发票抬头、企业税号、接收邮箱、商品票（汇总金额与商品明细）、服务费发票（汇总金额与费用说明）、开票主体名称及税号。</p>
     <p><b>财务助手 → 小程序（开票回传）</b><br>按商品票/服务费发票分别回传：申请编号、发票类型、开票状态、发票号、PDF 文件下载链接；失败时附失败原因。</p>
     <small>当前金额、订单、商品及费用明细均为演示数据。</small>
@@ -86,16 +100,17 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
 </aside>
 </main>
 <script>
-const app=document.querySelector('#app');
-let tab=0,picked=new Set(),current=null;
+const app=document.querySelector('#app'),toastEl=document.querySelector('#toast');
+let tab=0,picked=new Set(),current=null,toastTimer;
 const orders=[
- {id:'20261216000836',amount:128000,invoice:120000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:110000,detail:'iPhone 14 Pro Max 256G 银色 × 1'},{name:'服务费发票',amount:10000,detail:'技术服务费'}]},
- {id:'20261216000837',amount:86000,invoice:86000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:80000,detail:'iPad Air 13 英寸 256G 深空灰色 × 1'},{name:'服务费发票',amount:6000,detail:'延保服务费'}]},
- {id:'20261216000838',amount:65000,invoice:65000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:60000,detail:'华为 Mate 70 Pro 12GB+512GB 曜石黑 × 1'},{name:'服务费发票',amount:5000,detail:'安装服务费'}]}
+ {id:'20261216000836',amount:128000,invoice:128000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:118000,detail:'iPhone 14 Pro Max 256G 银色 × 1'},{name:'服务费发票',amount:10000,detail:'技术服务费'}]},
+ {id:'20261216000837',amount:80000,invoice:80000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:80000,detail:'iPad Air 13 英寸 256G 深空灰色 × 1'},{name:'服务费发票',amount:0,detail:''}]},
+ {id:'20261216000838',amount:65000,invoice:65000,sellerName:'杭州示例商贸有限公司',sellerTaxNo:'91330100MA2XXXXXXX',parts:[{name:'商品票',amount:60000,detail:'华为 Mate 70 Pro 12GB+512GB 曜石黑 × 1'},{name:'服务费发票',amount:5000,detail:'安装服务费'}]}
 ];
 let requests=[
  {id:'SQ20261215001',ids:['20261215000123'],total:98000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:88000,detail:'iPhone 14 Pro Max 256G 银色 × 1',done:true,invoiceNo:'INV20261215001',pdfUrl:'#'},{name:'服务费发票',amount:10000,detail:'技术服务费',done:false}],head:'上海示例科技有限公司',email:'finance@example.com'},
- {id:'SQ20261214001',ids:['20261214000110'],total:50000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:45000,detail:'AirPods Pro 2 USB-C 白色 × 1',done:true,invoiceNo:'INV20261214001A',pdfUrl:'#'},{name:'服务费发票',amount:5000,detail:'延保服务费',done:true,invoiceNo:'INV20261214001B',pdfUrl:'#'}],head:'上海示例科技有限公司',email:'finance@example.com'}
+ {id:'SQ20261214001',ids:['20261214000110'],total:50000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:45000,detail:'AirPods Pro 2 USB-C 白色 × 1',done:true,invoiceNo:'INV20261214001A',pdfUrl:'#'},{name:'服务费发票',amount:5000,detail:'延保服务费',done:true,invoiceNo:'INV20261214001B',pdfUrl:'#'}],head:'上海示例科技有限公司',email:'finance@example.com'},
+ {id:'SQ20261213001',ids:['20261213000099'],total:30000,sellerName:'上海能良电子科技有限公司',sellerTaxNo:'91310000MA1FLXXXXX',parts:[{name:'商品票',amount:30000,detail:'Apple Watch Series 10 46mm 黑色 × 1',done:false,failed:true,failureReason:'开票失败：纳税人识别号校验未通过，请重试'}],head:'上海示例科技有限公司',email:'finance@example.com'}
 ];
 const money=n=>'¥'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -103,36 +118,49 @@ const row=(a,b)=>'<div class="row"><span class="label">'+a+'</span><span class="
 const partRow=p=>'<div class="part">'+row(esc(p.name),money(p.amount))+(p.detail?'<div class="part-detail">'+esc(p.detail)+'</div>':'')+'</div>';
 const partAmount=(o,name)=>o.parts.filter(p=>p.name===name).reduce((a,p)=>a+p.amount,0);
 const balanced=o=>o.amount===partAmount(o,'商品票')+partAmount(o,'服务费发票');
-function aggregateParts(os){return ['商品票','服务费发票'].map(name=>{const ps=os.flatMap(o=>o.parts.filter(p=>p.name===name));return {name,amount:ps.reduce((a,p)=>a+p.amount,0),detail:ps.map(p=>p.detail).filter(Boolean).join('；'),done:false}})}
-const isDone=r=>r.parts.every(p=>p.done);
+function aggregateParts(os){return ['商品票','服务费发票'].map(name=>{const ps=os.flatMap(o=>o.parts.filter(p=>p.name===name));return {name,amount:ps.reduce((a,p)=>a+p.amount,0),detail:ps.map(p=>p.detail).filter(Boolean).join('；'),done:false}}).filter(p=>p.amount>0)}
+const isDone=r=>r.parts.length>0&&r.parts.every(p=>p.done);
+const isFailed=r=>r.parts.some(p=>p.failed);
+const doneCount=r=>r.parts.filter(p=>p.done).length;
 const pending=()=>orders.filter(o=>!requests.some(r=>r.ids.includes(o.id)));
-const statusTag=r=>isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">申请成功</span>';
+const statusTag=r=>isFailed(r)?'<span class="tag error">开票失败</span>':isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">申请成功</span>';
+const sellerKey=o=>o.sellerName+'|'+o.sellerTaxNo;
+const progressText=r=>isFailed(r)?doneCount(r)+' 张已开票，'+r.parts.filter(p=>p.failed).length+' 张失败':doneCount(r)+' / '+r.parts.length+' 张已开票';
 
 function switchTab(i){tab=i;show('list')}
-function toggle(id){if(picked.has(id))picked.delete(id);else picked.add(id);show('list')}
+function chosen(){return orders.filter(o=>picked.has(o.id))}
+function canPick(o){const cs=chosen();return !cs.length||cs.every(x=>sellerKey(x)===sellerKey(o))}
+function toggle(id){const o=orders.find(x=>x.id===id);if(!canPick(o)){notify('仅可合并同一开票主体的订单');return}if(picked.has(id))picked.delete(id);else picked.add(id);show('list')}
 function clearPicked(){picked.clear();show('list')}
 function apply(){if(picked.size)show('form')}
-function chosen(){return orders.filter(o=>picked.has(o.id))}
 function openRequest(id){current=requests.find(r=>r.id===id);show('result')}
-function simulate(){const r=current||requests[0];const p=r.parts.find(x=>!x.done);if(p){p.done=true;p.invoiceNo='INV'+Date.now();p.pdfUrl='#';current=r}show('result')}
+function notify(text){toastEl.textContent=text;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1800)}
+async function copyText(text,label){try{await navigator.clipboard.writeText(text);notify(label||'已复制')}catch{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();notify(ok?(label||'已复制'):'复制失败，请手动复制')}}
+function simulate(){const r=current||requests[0];const p=r.parts.find(x=>!x.done&&!x.failed);if(p){p.done=true;p.invoiceNo='INV'+Date.now();p.pdfUrl='#';current=r}show('result')}
+function simulateFailure(){const r=current||requests[0];const p=r.parts.find(x=>!x.done&&!x.failed);if(p){p.failed=true;p.failureReason='开票失败：财务助手处理异常，请重试';current=r}show('result')}
+function retryInvoice(id,i){const r=requests.find(x=>x.id===id),p=r&&r.parts[i];if(!p)return;p.failed=false;p.failureReason='';p.done=false;current=r;show('result');notify('已重新提交开票')}
 
 function show(s){
-  document.querySelector('#title').textContent=s==='form'?'申请发票':s==='result'?'申请详情':'我的发票';
+  document.querySelector('#title').textContent=s==='form'?'申请发票':s==='result'?'申请详情':s==='success'?'申请结果':'我的发票';
   if(s==='form')return renderForm();
   if(s==='result')return renderResult();
+  if(s==='success')return renderSuccess();
   renderList();
 }
 
 function renderForm(){
   const os=chosen();if(!os.length)return renderList();
+  if(os.some(o=>!balanced(o))){notify('订单金额数据异常，无法申请');return renderList()}
+  if(!os.every(o=>sellerKey(o)===sellerKey(os[0]))){notify('仅可合并同一开票主体的订单');return renderList()}
   const productSum=os.reduce((a,o)=>a+partAmount(o,'商品票'),0),serviceSum=os.reduce((a,o)=>a+partAmount(o,'服务费发票'),0),sum=productSum+serviceSum;
+  const invoiceDesc=serviceSum>0?'1 张商品票和 1 张服务费发票':'1 张商品票';
   app.innerHTML='<section>'
     +'<div class="card"><b>已选 '+os.length+' 个订单</b><small> · 上游推送</small>'
     +row('订单金额合计',money(os.reduce((a,o)=>a+o.amount,0)))
     +row('商品票金额合计',money(productSum))
     +row('服务费票金额合计',money(serviceSum))
     +'<hr>'+row('开票总金额','<b class="gold">'+money(sum)+'</b>')
-    +'<details><summary>查看订单明细</summary>'+os.map(o=>'<div class="part">'+row('订单号',o.id)+row('总金额',money(o.amount))+row('商品票',money(partAmount(o,'商品票')))+row('服务费发票',money(partAmount(o,'服务费发票')))+'</div>').join('')+'</details>'
+    +'<details><summary>查看订单明细</summary>'+os.map(o=>'<div class="part">'+row('订单号',esc(o.id)+'<button class="copy" onclick="copyText(\''+o.id+'\',\'订单号已复制\')">复制</button>')+row('总金额',money(o.amount))+row('商品票',money(partAmount(o,'商品票')))+row('服务费发票',money(partAmount(o,'服务费发票')))+'</div>').join('')+'</details>'
     +'</div>'
     +'<div class="card"><b>发票信息</b>'
     +row('发票类型','电子普通发票')
@@ -140,31 +168,45 @@ function renderForm(){
     +row('发票抬头','<input id="head" placeholder="请输入抬头名称">')
     +'<div id="taxrow">'+row('企业税号','<input id="tax" placeholder="请输入纳税人识别号">')+'</div>'
     +row('接收邮箱','<input id="email" type="email" placeholder="请输入接收邮箱">')
+    +'<small class="field-tip">发票 PDF 将发送至该邮箱</small>'
     +'</div>'
-    +'<div class="tip">提交后申请将统一推送财务助手。<br>所选订单汇总为 1 张商品票和 1 张服务费发票，分别开票并回传小程序。</div>'
+    +'<div class="tip">提交后申请将统一推送财务助手。<br>所选订单汇总为 '+invoiceDesc+'，分别开票并在小程序展示结果。</div>'
     +'<p id="error" style="color:#b54b40"></p>'
     +'</section>'
     +'<div class="bottom"><button class="primary" onclick="submit()">提交申请 · '+money(sum)+'</button></div>';
 }
 
+function renderSuccess(){
+  const r=current;if(!r)return renderList();
+  app.innerHTML='<section class="success-page">'
+    +'<div class="success-icon">✓</div><h2>申请成功</h2>'
+    +'<p>申请编号 '+esc(r.id)+'<button class="copy" onclick="copyText(\''+r.id+'\',\'申请编号已复制\')">复制</button></p>'
+    +'<div class="success-amount">'+money(r.total)+'</div><p>开票总金额</p>'
+    +'<div class="card">'+row('接收邮箱',esc(r.email))+row('开票主体',esc(r.sellerName))+'<div class="tip" style="margin-top:12px">发票开具后将发送至该邮箱，也可在「我的发票」中查看和下载 PDF。</div></div>'
+    +'</section>'
+    +'<div class="bottom"><button class="primary" onclick="openRequest(\''+r.id+'\')">查看申请</button><button class="secondary" onclick="show(\'list\')">返回我的发票</button></div>';
+}
+
 function renderResult(){
   current=current||requests[0];
-  const r=current,done=isDone(r),n=r.parts.length,back=r.parts.filter(p=>p.done).length;
+  const r=current,done=isDone(r),failed=isFailed(r),n=r.parts.length;
+  const title=done?'已开票':failed?'开票失败':'申请成功';
+  const canSimulate=r.parts.some(p=>!p.done&&!p.failed);
   app.innerHTML='<section>'
-    +'<h2>'+(done?'已开票':'申请成功')+'</h2><p>申请编号 '+esc(r.id)+'</p>'
+    +'<h2>'+title+'</h2><p>申请编号 '+esc(r.id)+'<button class="copy" onclick="copyText(\''+r.id+'\',\'申请编号已复制\')">复制</button></p>'
     +'<div class="card">'
     +row('订单数量',r.ids.length+' 个')
-    +row('开票金额','<b class="gold">'+money(r.total)+'</b>')
+    +row('开票总金额','<b class="gold">'+money(r.total)+'</b>')
     +row('开票主体',esc(r.sellerName||'—'))
     +row('销方税号',esc(r.sellerTaxNo||'—'))
     +row('发票抬头',esc(r.head))
     +row('接收邮箱',esc(r.email))
-    +row('开票进度',back+' / '+n+' 张已回传')
-    +'<details><summary>关联订单</summary>'+r.ids.map(id=>'<p>'+esc(id)+'</p>').join('')+'</details>'
+    +row('开票进度',progressText(r))
+    +'<details><summary>关联订单</summary>'+r.ids.map(id=>'<div class="part">'+row('订单号',esc(id)+'<button class="copy" onclick="copyText(\''+id+'\',\'订单号已复制\')">复制</button>')+'</div>').join('')+'</details>'
     +'</div>'
-    +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div>'+(p.detail?'<div class="part-detail" style="text-align:left;margin:-4px 0 8px">'+esc(p.detail)+'</div>':'')+(p.done?row('发票号',esc(p.invoiceNo||'—'))+'<a class="file-link" href="'+esc(p.pdfUrl||'#')+'" target="_blank" rel="noopener">查看 PDF 发票</a>':'')+'<small>'+(p.done?'财务助手已开票并回传小程序':'已推送财务助手，等待开票回传')+'</small></div>').join('')
+    +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':p.failed?'<span class="tag error">开票失败</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div>'+(p.detail?'<div class="part-detail" style="text-align:left;margin:-4px 0 8px">'+esc(p.detail)+'</div>':'')+(p.done?row('发票号',esc(p.invoiceNo||'—'))+'<a class="file-link" href="'+esc(p.pdfUrl||'#')+'" target="_blank" rel="noopener">查看 PDF 发票</a><small>发票已开具，可查看或下载 PDF</small>':p.failed?'<small style="color:#b54b40">'+esc(p.failureReason||'开票失败，请重试')+'</small><button class="ghost" onclick="retryInvoice(\''+r.id+'\','+i+')">重试开票</button>':'<small>财务正在开票，请耐心等待</small>')+'</div>').join('')
     +'</section>'
-    +'<div class="bottom">'+(done?'':'<button class="ghost" onclick="simulate()">模拟财务助手开票回传</button>')+'<button class="primary" onclick="show(\'list\')">返回我的发票</button></div>';
+    +'<div class="bottom">'+(canSimulate?'<button class="ghost" onclick="simulate()">模拟财务助手开票完成</button>':'')+'<button class="primary" onclick="show(\'list\')">返回我的发票</button></div>';
 }
 
 function renderList(){
@@ -173,10 +215,10 @@ function renderList(){
   app.innerHTML='<nav class="tabs">'+['待申请开票','申请成功','已开票'].map((n,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+n+' <small>'+counts[i]+'</small></button>').join('')+'</nav>'
     +'<section>'
     +(tab===0
-      ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、商品票金额、服务费票金额。<br>可多选订单合并申请；订单金额须等于商品票金额 + 服务费票金额。</div>'
-       +list.map(o=>'<div class="card"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · 2 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+o.parts.map(partRow).join('')+'</details></div>').join('')
+      ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、商品票金额、服务费票金额。<br>可多选同一开票主体的订单合并申请；订单金额须等于商品票金额 + 服务费票金额。</div>'
+       +list.map(o=>{const ok=canPick(o),parts=o.parts.filter(p=>p.amount>0);return '<div class="card '+(ok?'':'disabled')+'"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+(ok?'':'disabled ')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · '+parts.length+' 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+parts.map(partRow).join('')+'</details>'+(ok?'':'<small>开票主体不同，取消当前勾选后可选择</small>')+'</div>'}).join('')
        +(list.length?'':'<p>暂无待申请开票订单</p>')
-      :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id))+row('订单数量',r.ids.length+' 个')+row('开票金额',money(r.total))+row('发票数量',r.parts.length+' 张 · 已回传 '+r.parts.filter(p=>p.done).length+' 张')+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
+      :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id)+'<button class="copy" onclick="copyText(\''+r.id+'\',\'申请编号已复制\')">复制</button>')+row('订单数量',r.ids.length+' 个')+row('开票总金额',money(r.total))+row('开票进度',progressText(r))+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
        ||'<p>'+(tab===1?'暂无申请成功的申请':'暂无已开票的申请')+'</p>')
     +'</section>'
     +(tab===0?'<div class="bottom"><div class="selection"><span>已选 '+cs.length+' 个订单 <button class="clear" onclick="clearPicked()">清空</button></span><b class="gold">'+money(sum)+'</b></div><button class="primary" '+(!cs.length?'disabled':'')+' onclick="apply()">申请发票'+(cs.length?'（'+cs.length+' 个订单）':'')+'</button></div>':'');
@@ -189,9 +231,10 @@ function submit(){
   }
   const os=chosen();if(!os.length)return show('list');
   if(os.some(o=>!balanced(o))){document.querySelector('#error').textContent='订单金额与商品票金额、服务费票金额不一致，数据异常，无法提交。';return}
+  if(!os.every(o=>sellerKey(o)===sellerKey(os[0]))){document.querySelector('#error').textContent='仅可合并同一开票主体的订单。';return}
   const parts=aggregateParts(os),total=parts.reduce((a,p)=>a+p.amount,0);
   current={id:'SQ'+Date.now(),ids:os.map(o=>o.id),total,sellerName:os[0].sellerName,sellerTaxNo:os[0].sellerTaxNo,parts,head:h,email:e};
-  requests.unshift(current);picked.clear();tab=1;show('result');
+  requests.unshift(current);picked.clear();tab=1;show('success');
 }
 
 show('list');
