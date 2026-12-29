@@ -114,6 +114,7 @@ function render(){
  const markValid=mark&&finite(mark.time)&&now-mark.time<=60000&&mark.time<=now+5000&&finite(mark.markPrice)&&mark.markPrice>0;
  set('pMark',markValid?fmt(mark.markPrice):'—');set('pFunding',markValid&&finite(mark.funding)?(mark.funding*100).toFixed(4)+'%':'—');
  set('pMarkTime',markValid?'更新 '+clock(mark.time):markErr||'等待标记价格');
+ window.dispatchEvent(new CustomEvent('marketlab:perp-state',{detail:{active:true,symbol,mark:markValid?mark:null}}));
  set('pStatus',qFresh?'实时成交价已连接':err?'行情不可用':'等待实时行情');tone($('pStatus'),qFresh?1:0);
  renderNews(n,now);
  const kFresh=main&&background&&now-main.end<=p[2]+90000&&now-background.end<=p[3]+90000;
@@ -162,7 +163,7 @@ function changeView(){
  $('eventModule').hidden=next;root.hidden=!next;
  const nav=document.querySelector('.nav-actions');if(nav)nav.classList.toggle('p-hidden',next);
  for(const b of document.querySelectorAll('[data-lab-tab]')){const selected=(b.dataset.labTab==='perpetual')===next;b.classList.toggle('selected',selected);b.setAttribute('aria-selected',String(selected));}
- if(next){render();void refresh(true);void refreshNews();}else{gen++;controller?.abort();busy=false;window.dispatchEvent(new Event('resize'));}
+ if(next){render();void refresh(true);void refreshNews();}else{gen++;controller?.abort();busy=false;window.dispatchEvent(new CustomEvent('marketlab:perp-state',{detail:{active:false,symbol,mark:null}}));window.dispatchEvent(new Event('resize'));}
 }
 for(const b of document.querySelectorAll('[data-lab-tab]'))b.addEventListener('click',()=>{const target=b.dataset.labTab==='perpetual'?'#perpetual':'#event';if(location.hash===target)changeView();else location.hash=target;});
 for(const b of root.querySelectorAll('[data-perp-symbol]'))b.addEventListener('click',()=>{const next=b.dataset.perpSymbol;if(symbol===next)return;symbol=next;for(const x of root.querySelectorAll('[data-perp-symbol]')){x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));}resetQuote();});
