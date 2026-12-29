@@ -91,7 +91,9 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
   </div>
   <div class="card">
     <b>2. 数据交互</b>
-    <p><b>上游 → 小程序（待申请订单）</b><br>订单号、订单金额、商品票实际开票金额、服务费发票实际开票金额；商品明细（商品名称、型号、规格、颜色、数量）；服务费说明；开票主体信息（主体名称、纳税人识别号）。</p>
+    <p><b>上游 → 小程序（待申请订单）</b><br>上游按订单推送待申请数据，小程序只读展示。金额单位均为人民币元，保留两位小数。</p>
+    <p><b>上游需要提供的数据列表</b></p>
+    <p>· <b>订单号</b>：字符串，必填，唯一标识待开票订单。<br>· <b>订单金额</b>：数值，必填，需等于商品票金额 + 服务费票金额。<br>· <b>商品票实际开票金额</b>：数值，必填。<br>· <b>服务费票实际开票金额</b>：数值，必填，可为 0。<br>· <b>商品明细</b>：数组，必填；每项包含商品名称、型号、规格、颜色、数量。<br>· <b>服务费说明</b>：字符串，服务费票金额大于 0 时必填。<br>· <b>开票主体名称</b>：字符串，必填。<br>· <b>纳税人识别号</b>：字符串，必填，与开票主体名称共同确定开票主体。</p>
     <p><b>金额与主体校验</b><br>订单金额必须等于「商品票金额 + 服务费票金额」。上游必须分别传入两张发票的实际开票金额，不能只传一个合计值；校验不通过时提示数据异常，不允许提交申请。多订单合并时，开票主体名称及税号必须一致；服务费票金额为 0 时不生成服务费发票。</p>
     <p><b>小程序 → 财务助手（提交申请）</b><br>申请编号、订单号列表、抬头类型、发票抬头、企业税号、接收邮箱、商品票（汇总金额与商品明细）、服务费发票（汇总金额与费用说明）、开票主体名称及税号。</p>
     <p><b>财务助手 → 小程序（开票回传）</b><br>按商品票/服务费发票分别回传：申请编号、发票类型、开票状态、发票号、PDF 文件下载链接；失败时附失败原因。</p>
@@ -153,9 +155,8 @@ function renderForm(){
   if(os.some(o=>!balanced(o))){notify('订单金额数据异常，无法申请');return renderList()}
   if(!os.every(o=>sellerKey(o)===sellerKey(os[0]))){notify('仅可合并同一开票主体的订单');return renderList()}
   const productSum=os.reduce((a,o)=>a+partAmount(o,'商品票'),0),serviceSum=os.reduce((a,o)=>a+partAmount(o,'服务费发票'),0),sum=productSum+serviceSum;
-  const invoiceDesc=serviceSum>0?'1 张商品票和 1 张服务费发票':'1 张商品票';
   app.innerHTML='<section>'
-    +'<div class="card"><b>已选 '+os.length+' 个订单</b><small> · 上游推送</small>'
+    +'<div class="card"><b>已选 '+os.length+' 个订单</b>'
     +row('订单金额合计',money(os.reduce((a,o)=>a+o.amount,0)))
     +row('商品票金额合计',money(productSum))
     +row('服务费票金额合计',money(serviceSum))
@@ -170,7 +171,6 @@ function renderForm(){
     +row('接收邮箱','<input id="email" type="email" placeholder="请输入接收邮箱">')
     +'<small class="field-tip">发票 PDF 将发送至该邮箱</small>'
     +'</div>'
-    +'<div class="tip">提交后申请将统一推送财务助手。<br>所选订单汇总为 '+invoiceDesc+'，分别开票并在小程序展示结果。</div>'
     +'<p id="error" style="color:#b54b40"></p>'
     +'</section>'
     +'<div class="bottom"><button class="primary" onclick="submit()">提交申请 · '+money(sum)+'</button></div>';
@@ -215,8 +215,7 @@ function renderList(){
   app.innerHTML='<nav class="tabs">'+['待申请开票','申请成功','已开票'].map((n,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+n+' <small>'+counts[i]+'</small></button>').join('')+'</nav>'
     +'<section>'
     +(tab===0
-      ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、商品票金额、服务费票金额。<br>可多选同一开票主体的订单合并申请；订单金额须等于商品票金额 + 服务费票金额。</div>'
-       +list.map(o=>{const ok=canPick(o),parts=o.parts.filter(p=>p.amount>0);return '<div class="card '+(ok?'':'disabled')+'"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+(ok?'':'disabled ')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · '+parts.length+' 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+parts.map(partRow).join('')+'</details>'+(ok?'':'<small>开票主体不同，取消当前勾选后可选择</small>')+'</div>'}).join('')
+      ?list.map(o=>{const ok=canPick(o),parts=o.parts.filter(p=>p.amount>0);return '<div class="card '+(ok?'':'disabled')+'"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+(ok?'':'disabled ')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · '+parts.length+' 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+parts.map(partRow).join('')+'</details>'+(ok?'':'<small>开票主体不同，取消当前勾选后可选择</small>')+'</div>'}).join('')
        +(list.length?'':'<p>暂无待申请开票订单</p>')
       :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id)+'<button class="copy" onclick="copyText(\''+r.id+'\',\'申请编号已复制\')">复制</button>')+row('订单数量',r.ids.length+' 个')+row('开票总金额',money(r.total))+row('开票进度',progressText(r))+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
        ||'<p>'+(tab===1?'暂无申请成功的申请':'暂无已开票的申请')+'</p>')
