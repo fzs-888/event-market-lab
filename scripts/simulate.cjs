@@ -65,12 +65,12 @@ async function rest(s,t,end){
 // A blocked or missing segment is not silently skipped, substituted with spot, or scored.
 async function loadMinutes(s,first,end,now){
  const starts=[];for(let t=first;t<end;t+=DAY)starts.push(t);
- const archived=new Map();let next=0;
+ const archived=new Map(),archiveErrors=new Map();let next=0;
  await Promise.all(Array.from({length:6},async()=>{
   while(next<starts.length){
    const t=starts[next++];
    if(t+DAY>now)continue;
-   try{archived.set(t,await archive(s,t))}catch{}
+   try{archived.set(t,await archive(s,t))}catch(e){archiveErrors.set(t,String(e.message).slice(0,100));}
   }
  }));
  let rows=[],error=null;
@@ -79,7 +79,7 @@ async function loadMinutes(s,first,end,now){
   let got=archived.get(t);
   if(!got){
    try{got=await rest(s,t,until)}
-   catch(e){error=dayName(t)+' 指数暂不可用（'+String(e.message).slice(0,120)+'）'; break}
+   catch(e){const a=t+DAY>now?'当日尚未归档':'官方日归档 '+(archiveErrors.get(t)||'未取得');error=dayName(t)+' '+a+'；REST '+String(e.message).slice(0,100);break}
   }
   got=got.filter(x=>x[0]<until);
   if(!continuous(got,t,until)){error=dayName(t)+' 指数缺失；暂停在缺口前';break}
@@ -183,10 +183,10 @@ async function main(){
    const end=Math.min(floor(now,MIN),state.next[s]+3*DAY);
    if(end<first)throw Error('系统时间异常');
    const data=await loadMinutes(s,first,end,now);
-   if(data.through<state.next[s]-MIN){state.errors[s]=data.error||'缺少预热数据';continue}
+   if(data.through<state.next[s]-MIN){state.errors[s]=data.error||'缺少预热数据';console.log(s,JSON.stringify({status:'waiting_for_data',through:new Date(data.through-MIN).toISOString(),cursor:new Date(state.next[s]).toISOString(),error:state.errors[s]}));continue}
    const run=runSymbol(state,s,data.rows,data.through,now);
    state.evaluated[s]+=run.scanned;
-   state.errors[s]=run.missing?'缺少完整预热K线，保留原进度':data.error;
+   state.errors[s]=run.missing?('缺少完整预热K线，保留原进度'+(data.error?'；'+data.error:'')):data.error;
    console.log(s,JSON.stringify({through:new Date(state.next[s]-MIN).toISOString(),scanned:run.scanned,added:run.added,error:state.errors[s]}));
   }catch(e){state.errors[s]=String(e.message).slice(0,180);console.error(s,state.errors[s])}
  }
