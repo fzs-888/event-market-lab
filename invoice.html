@@ -43,6 +43,10 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
 .tabs{display:flex;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #eee}
 .tabs button{flex:1;border-radius:0;padding:17px 3px;background:white;font-size:13px;color:#888}
 .tabs .active{color:#92743b;border-bottom:3px solid #b49b60;font-weight:700}
+.pick{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px}
+.pick input{width:18px;height:18px;accent-color:#a08445;flex-shrink:0}
+.selection{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:12px}
+.clear{padding:2px 6px;font-size:12px;background:none;color:#998252}
 .cardbtn{margin-top:6px}
 .steps{margin:6px 0 0;padding:0;list-style:none}
 .step{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:#b3b0a8;font-size:12px;line-height:1.5}
@@ -67,13 +71,13 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
   <h1>一次申请<br>清晰掌握每张发票</h1>
   <p>沿用「我的」页面黑金配色。建议在「我的协议」下方增加「我的发票」入口。</p>
   <button onclick="switchTab(0)">① 待申请开票（上游推送）</button><br>
-  <button onclick="apply(orders[0].id)">② 申请开票（逐单）</button><br>
+  <button onclick="show('list')">② 申请（多选订单）</button><br>
   <button onclick="openRequest(requests[0].id)">③ 查看申请 / 发票回传</button><br>
   <button onclick="simulate()">④ 模拟财务助手开票回传</button>
   <div class="card">
     <b>产品规则 · 评审说明</b>
     <p>上游推送待申请开票订单：订单号、订单金额、开票金额。开票金额由上游传入，用户不可编辑。</p>
-    <p>用户逐单发起申请，填写抬头、税号、接收邮箱后提交；一次提交生成一条申请，不做多订单合并。</p>
+    <p>用户可多选订单合并申请，填写抬头、税号、接收邮箱后一次提交；一次提交生成一条申请，不限制收款方。</p>
     <p>提交后申请推送财务助手；后台按上游明细拆分为多张开票单，分别推送财务助手，页面不让用户手动拆分。</p>
     <p>财务助手开票完成后回传小程序，页面展示回传的发票；全部回传后申请才显示「已开票」。失败单独重试，成功单不重复开票。</p>
     <small>当前金额、订单、拆分明细均为演示数据；拆分字段及开票主体需与上游确认。</small>
@@ -82,25 +86,28 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
 </main>
 <script>
 const app=document.querySelector('#app');
-let tab=0,picked=null,current=null;
+let tab=0,picked=new Set(),current=null;
 const orders=[
  {id:'20261216000836',amount:128000,invoice:120000,parts:[{name:'商品',amount:110000},{name:'服务',amount:10000}]},
  {id:'20261216000837',amount:86000,invoice:80000,parts:[{name:'商品',amount:80000}]},
  {id:'20261216000838',amount:65000,invoice:60000,parts:[{name:'商品',amount:60000}]}
 ];
 let requests=[
- {id:'SQ20261215001',orderId:'20261215000123',total:98000,parts:[{name:'商品',amount:88000,done:true},{name:'服务',amount:10000,done:false}],head:'上海示例科技有限公司',email:'finance@example.com'},
- {id:'SQ20261214001',orderId:'20261214000110',total:50000,parts:[{name:'商品',amount:50000,done:true}],head:'上海示例科技有限公司',email:'finance@example.com'}
+ {id:'SQ20261215001',ids:['20261215000123'],total:98000,parts:[{name:'商品',amount:88000,done:true},{name:'服务',amount:10000,done:false}],head:'上海示例科技有限公司',email:'finance@example.com'},
+ {id:'SQ20261214001',ids:['20261214000110'],total:50000,parts:[{name:'商品',amount:50000,done:true}],head:'上海示例科技有限公司',email:'finance@example.com'}
 ];
 const money=n=>'¥'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const row=(a,b)=>'<div class="row"><span class="label">'+a+'</span><span class="value">'+b+'</span></div>';
 const isDone=r=>r.parts.every(p=>p.done);
-const pending=()=>orders.filter(o=>!requests.some(r=>r.orderId===o.id));
+const pending=()=>orders.filter(o=>!requests.some(r=>r.ids.includes(o.id)));
 const statusTag=r=>isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>';
 
 function switchTab(i){tab=i;show('list')}
-function apply(id){picked=orders.find(o=>o.id===id);show('form')}
+function toggle(id){if(picked.has(id))picked.delete(id);else picked.add(id);show('list')}
+function clearPicked(){picked.clear();show('list')}
+function apply(){if(picked.size)show('form')}
+function chosen(){return orders.filter(o=>picked.has(o.id))}
 function openRequest(id){current=requests.find(r=>r.id===id);show('result')}
 function simulate(){const r=current||requests[0];const p=r.parts.find(x=>!x.done);if(p){p.done=true;current=r}show('result')}
 
@@ -112,14 +119,13 @@ function show(s){
 }
 
 function renderForm(){
-  const o=picked;if(!o)return renderList();
-  const n=o.parts.length;
+  const os=chosen();if(!os.length)return renderList();
+  const sum=os.reduce((a,o)=>a+o.invoice,0),n=os.reduce((a,o)=>a+o.parts.length,0);
   app.innerHTML='<section>'
-    +'<div class="card"><b>订单信息</b><small> · 上游推送</small>'
-    +row('订单号',esc(o.id))
-    +row('订单金额',money(o.amount))
-    +'<hr>'+row('开票金额','<b class="gold">'+money(o.invoice)+'</b>')
-    +'<details><summary>开票明细 · '+n+' 张</summary>'+o.parts.map(p=>row(p.name,money(p.amount))).join('')+'</details>'
+    +'<div class="card"><b>已选 '+os.length+' 个订单</b><small> · 上游推送</small>'
+    +row('订单金额合计',money(os.reduce((a,o)=>a+o.amount,0)))
+    +'<hr>'+row('开票金额合计','<b class="gold">'+money(sum)+'</b>')
+    +'<details><summary>查看订单明细</summary>'+os.map(o=>row(o.id,money(o.invoice))).join('')+'</details>'
     +'</div>'
     +'<div class="card"><b>发票信息</b>'
     +row('发票类型','电子普通发票')
@@ -128,10 +134,10 @@ function renderForm(){
     +'<div id="taxrow">'+row('企业税号','<input id="tax" placeholder="请输入纳税人识别号">')+'</div>'
     +row('接收邮箱','<input id="email" type="email" placeholder="请输入接收邮箱">')
     +'</div>'
-    +'<div class="tip">提交后申请将推送财务助手。<br>本次按上游明细拆分为 '+n+' 张开票单分别推送；财务助手开票完成后回传小程序。</div>'
+    +'<div class="tip">提交后申请将统一推送财务助手。<br>本次按上游明细拆分为 '+n+' 张开票单分别推送；财务助手开票完成后回传小程序。</div>'
     +'<p id="error" style="color:#b54b40"></p>'
     +'</section>'
-    +'<div class="bottom"><button class="primary" onclick="submit()">提交申请 · '+money(o.invoice)+'</button></div>';
+    +'<div class="bottom"><button class="primary" onclick="submit()">提交申请 · '+money(sum)+'</button></div>';
 }
 
 function renderResult(){
@@ -146,11 +152,12 @@ function renderResult(){
   app.innerHTML='<section>'
     +'<h2>'+(done?'已开票':'开票中')+'</h2><p>申请编号 '+esc(r.id)+'</p>'
     +'<div class="card">'
-    +row('订单号',esc(r.orderId))
+    +row('订单数量',r.ids.length+' 个')
     +row('开票金额','<b class="gold">'+money(r.total)+'</b>')
     +row('发票抬头',esc(r.head))
     +row('接收邮箱',esc(r.email))
     +row('开票进度',back+' / '+n+' 张已回传')
+    +'<details><summary>关联订单</summary>'+r.ids.map(id=>'<p>'+esc(id)+'</p>').join('')+'</details>'
     +'</div>'
     +'<div class="card"><b>链路进度</b><ul class="steps">'+steps.map(x=>'<li class="step '+x[1]+'"><i></i><span>'+x[0]+'</span></li>').join('')+'</ul></div>'
     +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div><small>'+(p.done?'财务助手已开票并回传小程序':'已推送财务助手，等待开票回传')+'</small></div>').join('')
@@ -159,17 +166,18 @@ function renderResult(){
 }
 
 function renderList(){
-  const list=pending();
+  const list=pending(),cs=chosen(),sum=cs.reduce((a,o)=>a+o.invoice,0);
   const counts=[list.length,requests.filter(r=>!isDone(r)).length,requests.filter(r=>isDone(r)).length];
   app.innerHTML='<nav class="tabs">'+['待申请开票','开票中','已开票'].map((n,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+n+' <small>'+counts[i]+'</small></button>').join('')+'</nav>'
     +'<section>'
     +(tab===0
-      ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、开票金额。<br>逐单申请，开票金额以上游推送为准，不可编辑。</div>'
-       +list.map(o=>'<div class="card"><b>订单 '+esc(o.id)+'</b>'+row('订单金额',money(o.amount))+'<hr>'+row('开票金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · '+o.parts.length+' 张</summary>'+o.parts.map(p=>row(p.name,money(p.amount))).join('')+'</details><button class="primary cardbtn" onclick="apply(\''+o.id+'\')">申请开票</button></div>').join('')
+      ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、开票金额。<br>可多选订单合并申请，开票金额以上游推送为准，不可编辑。</div>'
+       +list.map(o=>'<div class="card"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+'<hr>'+row('开票金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · '+o.parts.length+' 张</summary>'+o.parts.map(p=>row(p.name,money(p.amount))).join('')+'</details></div>').join('')
        +(list.length?'':'<p>暂无待申请开票订单</p>')
-      :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id))+row('订单号',esc(r.orderId))+row('开票金额',money(r.total))+row('发票数量',r.parts.length+' 张 · 已回传 '+r.parts.filter(p=>p.done).length+' 张')+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
+      :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id))+row('订单数量',r.ids.length+' 个')+row('开票金额',money(r.total))+row('发票数量',r.parts.length+' 张 · 已回传 '+r.parts.filter(p=>p.done).length+' 张')+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
        ||'<p>'+(tab===1?'暂无开票中的申请':'暂无已开票的申请')+'</p>')
-    +'</section>';
+    +'</section>'
+    +(tab===0?'<div class="bottom"><div class="selection"><span>已选 '+cs.length+' 个订单 <button class="clear" onclick="clearPicked()">清空</button></span><b class="gold">'+money(sum)+'</b></div><button class="primary" '+(!cs.length?'disabled':'')+' onclick="apply()">申请发票'+(cs.length?'（'+cs.length+' 个订单）':'')+'</button></div>':'');
 }
 
 function submit(){
@@ -177,9 +185,9 @@ function submit(){
   if(!h||!/^\S+@\S+\.\S+$/.test(e)||(document.querySelector('#kind').value==='企业'&&!/^[A-Za-z0-9]{15,20}$/.test(tax))){
     document.querySelector('#error').textContent='请填写抬头、有效邮箱及企业税号。';return;
   }
-  const o=picked;if(!o)return show('list');
-  current={id:'SQ'+Date.now(),orderId:o.id,total:o.invoice,parts:o.parts.map(p=>({name:p.name,amount:p.amount,done:false})),head:h,email:e};
-  requests.unshift(current);picked=null;tab=1;show('result');
+  const os=chosen();if(!os.length)return show('list');
+  current={id:'SQ'+Date.now(),ids:os.map(o=>o.id),total:os.reduce((a,o)=>a+o.invoice,0),parts:os.flatMap(o=>o.parts.map(p=>({name:p.name,amount:p.amount,done:false}))),head:h,email:e};
+  requests.unshift(current);picked.clear();tab=1;show('result');
 }
 
 show('list');
