@@ -138,7 +138,7 @@ function renderForm(){
     +row('订单金额合计',money(os.reduce((a,o)=>a+o.amount,0)))
     +row('商品票金额合计',money(productSum))
     +row('服务费票金额合计',money(serviceSum))
-    +'<hr>'+row('开票金额合计','<b class="gold">'+money(sum)+'</b>')
+    +'<hr>'+row('开票总金额','<b class="gold">'+money(sum)+'</b>')
     +'<details><summary>查看订单明细</summary>'+os.map(o=>'<div class="part">'+row(o.id,money(o.amount))+row('商品票',money(partAmount(o,'商品票')))+row('服务费发票',money(partAmount(o,'服务费发票')))+'</div>').join('')+'</details>'
     +'</div>'
     +'<div class="card"><b>发票信息</b>'
@@ -188,7 +188,7 @@ function renderList(){
     +'<section>'
     +(tab===0
       ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、商品票金额、服务费票金额。<br>可多选订单合并申请；订单金额须等于商品票金额 + 服务费票金额。</div>'
-       +list.map(o=>'<div class="card"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票金额合计','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · 2 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+o.parts.map(partRow).join('')+'</details></div>').join('')
+       +list.map(o=>'<div class="card"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · 2 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+o.parts.map(partRow).join('')+'</details></div>').join('')
        +(list.length?'':'<p>暂无待申请开票订单</p>')
       :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id))+row('订单数量',r.ids.length+' 个')+row('开票金额',money(r.total))+row('发票数量',r.parts.length+' 张 · 已回传 '+r.parts.filter(p=>p.done).length+' 张')+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
        ||'<p>'+(tab===1?'暂无开票中的申请':'暂无已开票的申请')+'</p>')
