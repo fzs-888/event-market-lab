@@ -52,13 +52,6 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
 .selection{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:12px}
 .clear{padding:2px 6px;font-size:12px;background:none;color:#998252}
 .cardbtn{margin-top:6px}
-.steps{margin:6px 0 0;padding:0;list-style:none}
-.step{display:flex;gap:10px;align-items:flex-start;padding:7px 0;color:#b3b0a8;font-size:12px;line-height:1.5}
-.step i{flex-shrink:0;width:9px;height:9px;border-radius:50%;background:#dedbd2;margin-top:5px}
-.step.done{color:#625137}
-.step.done i{background:#b49b60}
-.step.current{color:#292925;font-weight:600}
-.step.current i{background:#252521;box-shadow:0 0 0 4px #f0e6cf}
 .hidden{display:none}
 @media(max-width:800px){main{padding:0}.phone{border:0;border-radius:0;width:100%;height:100dvh}aside{display:none}}
 </style>
@@ -80,7 +73,7 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
     <b>1. 交互说明</b>
     <p>上游推送待申请开票订单；小程序展示订单号、订单金额、商品票金额、服务费发票金额及商品/费用明细，金额只读。</p>
     <p>用户可多选订单合并申请，填写抬头、税号、接收邮箱后一次提交，生成一条申请。所选订单的商品明细汇总为一张商品票，服务费汇总为一张服务费发票，共两张；用户不可编辑或手动拆分。</p>
-    <p>提交后申请推送财务助手。财务助手按商品票、服务费发票分别开票并回传：开票状态、发票号、PDF 下载链接。小程序分别展示两张发票的回传结果，全部回传后申请显示「已开票」；失败可重试，成功单不重复开票。</p>
+    <p>提交成功后显示「申请成功」，可查看申请详情或返回我的发票；不再向用户展示内部链路进度。申请推送财务助手后，财务助手按商品票、服务费发票分别开票并回传：开票状态、发票号、PDF 下载链接。小程序分别展示两张发票的回传结果，全部回传后申请显示「已开票」；失败可重试，成功单不重复开票。</p>
   </div>
   <div class="card">
     <b>2. 数据交互</b>
@@ -113,7 +106,7 @@ const balanced=o=>o.amount===partAmount(o,'商品票')+partAmount(o,'服务费�
 function aggregateParts(os){return ['商品票','服务费发票'].map(name=>{const ps=os.flatMap(o=>o.parts.filter(p=>p.name===name));return {name,amount:ps.reduce((a,p)=>a+p.amount,0),detail:ps.map(p=>p.detail).filter(Boolean).join('；'),done:false}})}
 const isDone=r=>r.parts.every(p=>p.done);
 const pending=()=>orders.filter(o=>!requests.some(r=>r.ids.includes(o.id)));
-const statusTag=r=>isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>';
+const statusTag=r=>isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">申请成功</span>';
 
 function switchTab(i){tab=i;show('list')}
 function toggle(id){if(picked.has(id))picked.delete(id);else picked.add(id);show('list')}
@@ -157,14 +150,8 @@ function renderForm(){
 function renderResult(){
   current=current||requests[0];
   const r=current,done=isDone(r),n=r.parts.length,back=r.parts.filter(p=>p.done).length;
-  const steps=[
-    ['上游推送待申请订单（订单号 / 订单金额 / 商品票金额 / 服务费票金额）','done'],
-    ['用户提交开票申请','done'],
-    ['申请推送财务助手','done'],
-    ['财务助手开票完成，回传小程序（'+back+'/'+n+'）',done?'done':'current']
-  ];
   app.innerHTML='<section>'
-    +'<h2>'+(done?'已开票':'开票中')+'</h2><p>申请编号 '+esc(r.id)+'</p>'
+    +'<h2>'+(done?'已开票':'申请成功')+'</h2><p>申请编号 '+esc(r.id)+'</p>'
     +'<div class="card">'
     +row('订单数量',r.ids.length+' 个')
     +row('开票金额','<b class="gold">'+money(r.total)+'</b>')
@@ -175,7 +162,6 @@ function renderResult(){
     +row('开票进度',back+' / '+n+' 张已回传')
     +'<details><summary>关联订单</summary>'+r.ids.map(id=>'<p>'+esc(id)+'</p>').join('')+'</details>'
     +'</div>'
-    +'<div class="card"><b>链路进度</b><ul class="steps">'+steps.map(x=>'<li class="step '+x[1]+'"><i></i><span>'+x[0]+'</span></li>').join('')+'</ul></div>'
     +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div>'+(p.detail?'<div class="part-detail" style="text-align:left;margin:-4px 0 8px">'+esc(p.detail)+'</div>':'')+(p.done?row('发票号',esc(p.invoiceNo||'—'))+'<a class="file-link" href="'+esc(p.pdfUrl||'#')+'" target="_blank" rel="noopener">查看 PDF 发票</a>':'')+'<small>'+(p.done?'财务助手已开票并回传小程序':'已推送财务助手，等待开票回传')+'</small></div>').join('')
     +'</section>'
     +'<div class="bottom">'+(done?'':'<button class="ghost" onclick="simulate()">模拟财务助手开票回传</button>')+'<button class="primary" onclick="show(\'list\')">返回我的发票</button></div>';
@@ -184,14 +170,14 @@ function renderResult(){
 function renderList(){
   const list=pending(),cs=chosen(),sum=cs.reduce((a,o)=>a+o.invoice,0);
   const counts=[list.length,requests.filter(r=>!isDone(r)).length,requests.filter(r=>isDone(r)).length];
-  app.innerHTML='<nav class="tabs">'+['待申请开票','开票中','已开票'].map((n,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+n+' <small>'+counts[i]+'</small></button>').join('')+'</nav>'
+  app.innerHTML='<nav class="tabs">'+['待申请开票','申请成功','已开票'].map((n,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="switchTab('+i+')">'+n+' <small>'+counts[i]+'</small></button>').join('')+'</nav>'
     +'<section>'
     +(tab===0
       ?'<div class="tip">上游推送待申请开票订单：订单号、订单金额、商品票金额、服务费票金额。<br>可多选订单合并申请；订单金额须等于商品票金额 + 服务费票金额。</div>'
        +list.map(o=>'<div class="card"><label class="pick"><input type="checkbox" '+(picked.has(o.id)?'checked ':'')+' onchange="toggle(\''+o.id+'\')"><b>订单 '+esc(o.id)+'</b></label>'+row('订单金额',money(o.amount))+row('商品票金额',money(partAmount(o,'商品票')))+row('服务费票金额',money(partAmount(o,'服务费发票')))+'<hr>'+row('开票总金额','<b class="gold">'+money(o.invoice)+'</b>')+'<details><summary>开票明细 · 2 张</summary>'+row('开票主体',esc(o.sellerName))+row('销方税号',esc(o.sellerTaxNo))+o.parts.map(partRow).join('')+'</details></div>').join('')
        +(list.length?'':'<p>暂无待申请开票订单</p>')
       :requests.filter(r=>isDone(r)===(tab===2)).map(r=>'<div class="card">'+statusTag(r)+row('申请编号',esc(r.id))+row('订单数量',r.ids.length+' 个')+row('开票金额',money(r.total))+row('发票数量',r.parts.length+' 张 · 已回传 '+r.parts.filter(p=>p.done).length+' 张')+'<button class="primary cardbtn" onclick="openRequest(\''+r.id+'\')">查看详情</button></div>').join('')
-       ||'<p>'+(tab===1?'暂无开票中的申请':'暂无已开票的申请')+'</p>')
+       ||'<p>'+(tab===1?'暂无申请成功的申请':'暂无已开票的申请')+'</p>')
     +'</section>'
     +(tab===0?'<div class="bottom"><div class="selection"><span>已选 '+cs.length+' 个订单 <button class="clear" onclick="clearPicked()">清空</button></span><b class="gold">'+money(sum)+'</b></div><button class="primary" '+(!cs.length?'disabled':'')+' onclick="apply()">申请发票'+(cs.length?'（'+cs.length+' 个订单）':'')+'</button></div>':'');
 }
