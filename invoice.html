@@ -83,19 +83,18 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
   <button onclick="switchTab(0)">① 待申请开票（上游推送）</button><br>
   <button onclick="show('list')">② 申请（多选订单）</button><br>
   <button onclick="openRequest(requests[0].id)">③ 查看申请 / 发票结果</button><br>
-  <button onclick="simulate()">④ 模拟财务助手开票完成</button><br>
-  <button onclick="simulateFailure()">⑤ 模拟财务助手开票失败</button>
+  <button onclick="simulate()">④ 模拟财务助手开票完成</button>
   <div class="card">
     <b>1. 交互说明</b>
-    <p><b>1.1 功能范围</b><br>本模块包含待申请开票、合并申请、申请信息填写、申请结果确认、申请/发票查询、失败重试。发票开具、PDF 生成及邮件发送由财务助手完成；小程序负责订单展示、申请提交、状态展示和结果查询。</p>
-    <p><b>1.2 角色与数据权限</b><br>登录用户仅可查看、申请和重试本人归属的待申请订单及开票申请。待申请订单由上游接口推送并绑定用户；列表、详情、提交、重试接口均需校验用户权限，防止越权访问他人订单或申请。</p>
+    <p><b>1.1 功能范围</b><br>本模块包含待申请开票、合并申请、申请信息填写、申请结果确认、申请/发票查询。发票开具、PDF 生成及邮件发送由财务助手完成；小程序负责订单展示、申请提交、状态展示和结果查询。</p>
+    <p><b>1.2 角色与数据权限</b><br>登录用户仅可查看和申请本人归属的待申请订单及开票申请。待申请订单由上游接口推送并绑定用户；列表、详情、提交接口均需校验用户权限，防止越权访问他人订单或申请。</p>
     <p><b>1.3 主流程</b><br>① 上游接口推送待申请订单 → ② 用户进入「我的发票」查看订单 → ③ 勾选一个或多个同开票主体订单 → ④ 填写发票抬头、税号和接收邮箱 → ⑤ 提交申请 → ⑥ 小程序生成申请并推送财务助手 → ⑦ 财务助手分别开具商品票/服务费发票并异步回调 → ⑧ 小程序更新状态，用户查看发票号并打开/下载 PDF。</p>
     <p><b>1.4 待申请开票列表</b><br>· 展示订单号、订单金额、商品票金额、服务费票金额、开票总金额，并可展开查看商品/费用明细及开票主体。<br>· 订单金额由上游决定，只读展示；开票总金额 = 商品票金额 + 服务费票金额。<br>· 支持多选和清空，底部实时显示已选订单数与开票总金额合计；未选择订单时「申请发票」不可点击。<br>· 仅允许合并开票主体名称及纳税人识别号均一致的订单；与其他已选订单主体不同的订单置灰不可选。<br>· 已提交申请的订单不再出现在待申请列表，避免重复申请。<br>· 服务费票金额为 0 的订单不生成服务费发票，仅生成商品票。</p>
     <p><b>1.5 填写申请信息</b><br>· 展示已选订单、金额汇总及订单明细；订单号和金额只读，申请编号/订单号支持复制。<br>· 发票类型默认电子普通发票；抬头类型支持企业/个人。企业抬头必填企业税号，个人抬头隐藏且不校验企业税号。<br>· 发票抬头、接收邮箱必填；邮箱需通过格式校验，发票 PDF 由财务助手发送至该邮箱。<br>· 提交前校验：订单金额 = 商品票金额 + 服务费票金额；已选订单属于同一开票主体；必填项完整且格式正确。任一校验失败，页面内提示原因并保留已填写内容。<br>· 提交按钮点击后进入处理中状态，防止重复点击；提交成功进入「申请成功」确认页，失败时停留当前页并提示可重试。</p>
     <p><b>1.6 申请成功确认页</b><br>展示申请编号、开票总金额、接收邮箱、开票主体，提供「查看申请」和「返回我的发票」。该页仅表示申请已受理，不代表发票已开具；不展示内部接口调用及财务助手处理链路。</p>
-    <p><b>1.7 申请列表与详情</b><br>· 列表分为「待申请开票 / 申请成功 / 已开票」；申请成功 Tab 包含处理中及存在失败发票的申请。<br>· 详情展示申请编号、关联订单、开票总金额、开票主体、销方税号、发票抬头、接收邮箱和整体开票进度。<br>· 每张发票独立展示类型、金额、明细、状态；已开票发票展示发票号及 PDF 查看/下载入口，失败发票展示失败原因和「重试开票」。<br>· 用户侧状态统一为「申请成功 / 开票中 / 已开票 / 开票失败」，不展示“回传”“推送财务助手”等内部术语。<br>· 全部发票开具成功后申请显示「已开票」；部分成功、部分失败时保留成功发票，仅失败发票可重试。<br>· 申请提交后不允许撤回；已开发票按线下退票流程处理。</p>
-    <p><b>1.8 状态流转</b><br>申请：待提交 → 申请成功（已受理/开票中）→ 已开票；任一发票失败且仍有未完成发票时，申请展示「开票失败」，重试成功后回到「开票中」。<br>发票：待开具 → 开票中 → 已开票；开票中 → 开票失败 → 重试后开票中。已开票为终态，不因其他发票重试而改变。</p>
-    <p><b>1.9 异常与边界规则</b><br>· 重复提交：同一申请使用幂等键，重复点击或网络重试不得生成多条申请。<br>· 重复回调：财务助手可能重复推送同一发票结果，后端需按申请编号 + 发票类型/开票序号幂等更新，已开票结果不得被覆盖为处理中。<br>· 接口超时：提交超时先按幂等键查询申请结果，确认已创建则进入成功页，避免用户重复申请。<br>· 上游重复推送：相同用户 + 订单号只保留一条有效待申请记录；已申请订单重复推送不得重新进入待申请列表。<br>· 数据异常：金额不相等、缺少必填字段或开票主体信息不完整的订单不可申请。<br>· 回调延迟：财务助手已开票但小程序尚未收到回调时，继续展示开票中，不提前判定失败。<br>· 重试范围：用户仅重试失败发票；成功发票不重复开具。连续失败时可展示失败原因并保留重试入口，重试频率限制由后端配置。<br>· PDF 异常：已开票但 PDF 链接暂不可用时保留发票号与已开票状态，提供稍后刷新，不重新开票。</p>
+    <p><b>1.7 申请列表与详情</b><br>· 列表分为「待申请开票 / 申请成功 / 已开票」；申请成功 Tab 包含处理中的申请。<br>· 详情展示申请编号、关联订单、开票总金额、开票主体、销方税号、发票抬头、接收邮箱和整体开票进度。<br>· 每张发票独立展示类型、金额、明细、状态；已开票发票展示发票号及 PDF 查看/下载入口。<br>· 用户侧状态统一为「申请成功 / 开票中 / 已开票」，不展示“回传”“推送财务助手”“开票失败”等内部术语或状态。<br>· 全部发票开具成功后申请显示「已开票」；部分发票已开具时继续展示已开票结果，其余发票展示开票中。<br>· 申请提交后不允许撤回；已开发票按线下退票流程处理。</p>
+    <p><b>1.8 状态流转</b><br>申请：待提交 → 申请成功（已受理/开票中）→ 已开票。<br>发票：待开具 → 开票中 → 已开票。已开票为终态；财务助手内部失败时用户侧仍展示开票中，并提示联系客服，由财务/客服人工处理，不向用户暴露失败状态。</p>
+    <p><b>1.9 异常与边界规则</b><br>· 重复提交：同一申请使用幂等键，重复点击或网络重试不得生成多条申请。<br>· 重复回调：财务助手可能重复推送同一发票结果，后端需按申请编号 + 发票类型/开票序号幂等更新，已开票结果不得被覆盖为处理中。<br>· 接口超时：提交超时先按幂等键查询申请结果，确认已创建则进入成功页，避免用户重复申请。<br>· 上游重复推送：相同用户 + 订单号只保留一条有效待申请记录；已申请订单重复推送不得重新进入待申请列表。<br>· 数据异常：金额不相等、缺少必填字段或开票主体信息不完整的订单不可申请。<br>· 回调延迟：财务助手已开票但小程序尚未收到回调时，继续展示开票中，不提前判定失败。<br>· 开票异常：财务助手内部失败时，后端记录失败原因并进入人工处理流程；用户侧继续展示开票中，提示“发票仍在处理中，如长时间未更新请联系客服”，不提供失败状态或重试入口。成功发票不重复开具。<br>· PDF 异常：已开票但 PDF 链接暂不可用时保留发票号与已开票状态，提供稍后刷新，不重新开票。</p>
   </div>
   <div class="card">
     <b>2. 数据交互</b>
@@ -103,9 +102,9 @@ select{border:0;background:#faf8f1;padding:8px;border-radius:5px}
     <p><b>2.2 上游 → 小程序：推送待申请订单</b><br>建议接口：POST /api/invoice/orders/sync。后端接收单笔或批量订单，校验通过后按用户归属写入待申请列表；返回每条订单的接收结果（成功/失败及原因）。</p>
     <p><b>上游需要提供的数据列表</b><br>· <b>用户标识</b>：字符串，必填，用于绑定订单归属用户。<br>· <b>订单号</b>：字符串，必填，同一用户下唯一。<br>· <b>订单金额</b>：数值，必填，需等于商品票金额 + 服务费票金额。<br>· <b>商品票实际开票金额</b>：数值，必填。<br>· <b>服务费票实际开票金额</b>：数值，必填，可为 0。<br>· <b>商品明细</b>：数组，必填；每项包含商品名称、型号、规格、颜色、数量。<br>· <b>服务费说明</b>：字符串，服务费票金额大于 0 时必填。<br>· <b>开票主体名称</b>：字符串，必填。<br>· <b>纳税人识别号</b>：字符串，必填，与开票主体名称共同确定开票主体。<br>· <b>业务幂等键/推送批次号</b>：字符串，必填，用于上游重试时识别同一笔推送。</p>
     <p><b>2.3 小程序 → 财务助手：提交开票申请</b><br>建议接口：POST /api/finance/invoice-applications。小程序后端完成权限、金额、主体及幂等校验后提交申请；财务助手受理返回申请受理编号。提交字段：申请编号、业务幂等键、订单号列表、用户标识、抬头类型、发票抬头、企业税号、接收邮箱、商品票（汇总金额与商品明细）、服务费发票（汇总金额与费用说明，金额为 0 时省略）、开票主体名称及税号。申请编号由小程序生成，作为后续回调关联键。</p>
-    <p><b>2.4 财务助手 → 小程序：异步开票结果回调</b><br>建议接口：POST /api/invoice/callbacks/finance。按商品票/服务费发票分别回调，字段包括申请编号、发票类型、开票序号、开票状态（开票中/已开票/失败）、发票号、PDF 文件下载链接、失败原因、回调时间、回调事件 ID。后端更新对应发票状态并刷新申请整体状态；已开票时由财务助手发送 PDF 邮件。<br>安全要求：回调验签方式暂待确认，建议使用签名验证或 Token 校验；未确认前不得在正式环境开放无保护回调。</p>
-    <p><b>2.5 小程序页面接口</b><br>· 待申请订单列表/详情：按当前登录用户查询，返回订单、金额、明细、开票主体及是否可申请。<br>· 提交申请：接收已选订单号列表及发票信息，返回申请编号；后端完成幂等、金额和主体校验。<br>· 申请列表/详情：按当前用户查询，返回申请状态、关联订单、每张发票状态、发票号、PDF 链接及失败原因。<br>· 失败重试：接收申请编号和失败发票序号，仅重试对应发票；后端校验该发票属于当前用户且处于失败状态。<br>· 状态刷新：页面从列表返回或前台恢复时刷新申请状态；已开票数据允许缓存，PDF 链接以最新回传结果为准。</p>
-    <p><b>2.6 校验、幂等与异常码</b><br>· 金额校验：订单金额 = 商品票金额 + 服务费票金额；合并申请开票总金额 = 所选订单开票总金额之和。<br>· 主体校验：多订单合并时，开票主体名称及纳税人识别号必须完全一致。<br>· 权限校验：所有查询、提交、重试均校验订单/申请归属当前用户。<br>· 幂等键：提交申请由前端生成一次并在网络重试时复用；上游订单同步使用推送批次号；财务助手回调使用回调事件 ID 或申请编号 + 发票类型/开票序号去重。<br>· 建议错误码：参数缺失、金额不一致、开票主体不一致、无权限、订单已申请、重复提交、财务助手处理中、财务助手处理失败、回调验签失败。错误信息需区分为用户可读提示和技术日志，不向用户暴露内部堆栈。</p>
+    <p><b>2.4 财务助手 → 小程序：异步开票结果回调</b><br>建议接口：POST /api/invoice/callbacks/finance。按商品票/服务费发票分别回调，字段包括申请编号、发票类型、开票序号、开票状态（开票中/已开票/失败）、发票号、PDF 文件下载链接、失败原因、回调时间、回调事件 ID。后端更新对应发票状态并刷新申请整体状态；失败状态仅后端可见并触发人工处理，用户侧映射为开票中。已开票时由财务助手发送 PDF 邮件。<br>安全要求：回调验签方式暂待确认，建议使用签名验证或 Token 校验；未确认前不得在正式环境开放无保护回调。</p>
+    <p><b>2.5 小程序页面接口</b><br>· 待申请订单列表/详情：按当前登录用户查询，返回订单、金额、明细、开票主体及是否可申请。<br>· 提交申请：接收已选订单号列表及发票信息，返回申请编号；后端完成幂等、金额和主体校验。<br>· 申请列表/详情：按当前用户查询，返回申请状态、关联订单、每张发票状态、发票号及 PDF 链接；失败原因不返回用户端。<br>· 状态刷新：页面从列表返回或前台恢复时刷新申请状态；已开票数据允许缓存，PDF 链接以最新回传结果为准。</p>
+    <p><b>2.6 校验、幂等与异常码</b><br>· 金额校验：订单金额 = 商品票金额 + 服务费票金额；合并申请开票总金额 = 所选订单开票总金额之和。<br>· 主体校验：多订单合并时，开票主体名称及纳税人识别号必须完全一致。<br>· 权限校验：所有查询、提交均校验订单/申请归属当前用户。<br>· 幂等键：提交申请由前端生成一次并在网络重试时复用；上游订单同步使用推送批次号；财务助手回调使用回调事件 ID 或申请编号 + 发票类型/开票序号去重。<br>· 建议错误码：参数缺失、金额不一致、开票主体不一致、无权限、订单已申请、重复提交、财务助手处理中、财务助手处理失败、回调验签失败。错误信息需区分为用户可读提示和技术日志，不向用户暴露内部堆栈。</p>
     <small>当前金额、订单、商品及费用明细均为演示数据；接口路径、鉴权方式及回调验签方式待技术评审确认。</small>
   </div>
 </aside>
@@ -134,9 +133,9 @@ const isDone=r=>r.parts.length>0&&r.parts.every(p=>p.done);
 const isFailed=r=>r.parts.some(p=>p.failed);
 const doneCount=r=>r.parts.filter(p=>p.done).length;
 const pending=()=>orders.filter(o=>!requests.some(r=>r.ids.includes(o.id)));
-const statusTag=r=>isFailed(r)?'<span class="tag error">开票失败</span>':isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">申请成功</span>';
+const statusTag=r=>isDone(r)?'<span class="tag">已开票</span>':'<span class="tag grey">申请成功</span>';
 const sellerKey=o=>o.sellerName+'|'+o.sellerTaxNo;
-const progressText=r=>isFailed(r)?doneCount(r)+' 张已开票，'+r.parts.filter(p=>p.failed).length+' 张失败':doneCount(r)+' / '+r.parts.length+' 张已开票';
+const progressText=r=>doneCount(r)+' / '+r.parts.length+' 张已开票';
 
 function switchTab(i){tab=i;show('list')}
 function chosen(){return orders.filter(o=>picked.has(o.id))}
@@ -148,8 +147,6 @@ function openRequest(id){current=requests.find(r=>r.id===id);show('result')}
 function notify(text){toastEl.textContent=text;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),1800)}
 async function copyText(text,label){try{await navigator.clipboard.writeText(text);notify(label||'已复制')}catch{const el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();notify(ok?(label||'已复制'):'复制失败，请手动复制')}}
 function simulate(){const r=current||requests[0];const p=r.parts.find(x=>!x.done&&!x.failed);if(p){p.done=true;p.invoiceNo='INV'+Date.now();p.pdfUrl='#';current=r}show('result')}
-function simulateFailure(){const r=current||requests[0];const p=r.parts.find(x=>!x.done&&!x.failed);if(p){p.failed=true;p.failureReason='开票失败：财务助手处理异常，请重试';current=r}show('result')}
-function retryInvoice(id,i){const r=requests.find(x=>x.id===id),p=r&&r.parts[i];if(!p)return;p.failed=false;p.failureReason='';p.done=false;current=r;show('result');notify('已重新提交开票')}
 
 function show(s){
   document.querySelector('#title').textContent=s==='form'?'申请发票':s==='result'?'申请详情':s==='success'?'申请结果':'我的发票';
@@ -199,7 +196,7 @@ function renderSuccess(){
 function renderResult(){
   current=current||requests[0];
   const r=current,done=isDone(r),failed=isFailed(r),n=r.parts.length;
-  const title=done?'已开票':failed?'开票失败':'申请成功';
+  const title=done?'已开票':'申请成功';
   const canSimulate=r.parts.some(p=>!p.done&&!p.failed);
   app.innerHTML='<section>'
     +'<h2>'+title+'</h2><p>申请编号 '+esc(r.id)+'<button class="copy" onclick="copyText(\''+r.id+'\',\'申请编号已复制\')">复制</button></p>'
@@ -213,7 +210,7 @@ function renderResult(){
     +row('开票进度',progressText(r))
     +'<details><summary>关联订单</summary>'+r.ids.map(id=>'<div class="part">'+row('订单号',esc(id)+'<button class="copy" onclick="copyText(\''+id+'\',\'订单号已复制\')">复制</button>')+'</div>').join('')+'</details>'
     +'</div>'
-    +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':p.failed?'<span class="tag error">开票失败</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div>'+(p.detail?'<div class="part-detail" style="text-align:left;margin:-4px 0 8px">'+esc(p.detail)+'</div>':'')+(p.done?row('发票号',esc(p.invoiceNo||'—'))+'<a class="file-link" href="'+esc(p.pdfUrl||'#')+'" target="_blank" rel="noopener">查看 PDF 发票</a><small>发票已开具，可查看或下载 PDF</small>':p.failed?'<small style="color:#b54b40">'+esc(p.failureReason||'开票失败，请重试')+'</small><button class="ghost" onclick="retryInvoice(\''+r.id+'\','+i+')">重试开票</button>':'<small>财务正在开票，请耐心等待</small>')+'</div>').join('')
+    +r.parts.map((p,i)=>'<div class="card"><b>发票 '+(i+1)+' · '+esc(p.name)+'</b><span style="float:right">'+(p.done?'<span class="tag">已开票</span>':'<span class="tag grey">开票中</span>')+'</span><div class="amount">'+money(p.amount)+'</div>'+(p.detail?'<div class="part-detail" style="text-align:left;margin:-4px 0 8px">'+esc(p.detail)+'</div>':'')+(p.done?row('发票号',esc(p.invoiceNo||'—'))+'<a class="file-link" href="'+esc(p.pdfUrl||'#')+'" target="_blank" rel="noopener">查看 PDF 发票</a><small>发票已开具，可查看或下载 PDF</small>':p.failed?'<small>发票仍在处理中，如长时间未更新请联系客服</small>':'<small>财务正在开票，请耐心等待</small>')+'</div>').join('')
     +'</section>'
     +'<div class="bottom">'+(canSimulate?'<button class="ghost" onclick="simulate()">模拟财务助手开票完成</button>':'')+'<button class="primary" onclick="show(\'list\')">返回我的发票</button></div>';
 }
