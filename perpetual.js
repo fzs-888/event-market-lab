@@ -34,8 +34,8 @@ function tech(m,b){
  let dir=0;if(a.every(c=>c[1]))dir=1;else if(z.every(c=>c[1]))dir=-1;
  return {dir,sa,sz,checks:dir===-1||(!dir&&sz>sa)?z:a,m,b};
 }
-const pos=/\b(etf (?:net )?inflows?|record inflows?|rate cut[s]?|cuts? (?:interest )?rates?|approv(?:es|ed|al of) .{0,40}etf|institutional adoption|strategic bitcoin reserve|eases monetary policy|easing monetary policy|spot etf approval)\b/i;
-const neg=/\b(etf (?:net )?outflows?|record outflows?|rate hike[s]?|raises? (?:interest )?rates?|hikes? (?:interest )?rates?|crypto ban|ban[s]? crypto|reject(?:s|ed) .{0,40}etf|exchange hack|crypto hack|capital outflows?|tightens monetary policy|tightening monetary policy)\b/i;
+const pos=/\b(etfs?\b[^.!?]{0,65}\binflows?|record inflows?|rate cut[s]?|cuts? (?:interest )?rates?|approv(?:es|ed|al of) .{0,40}etf|institutional adoption|strategic bitcoin reserve|eases monetary policy|easing monetary policy|spot etf approval)\b/i;
+const neg=/\b(etfs?\b[^.!?]{0,65}\boutflows?|record outflows?|rate hike[s]?|raises? (?:interest )?rates?|hikes? (?:interest )?rates?|crypto ban|ban[s]? crypto|reject(?:s|ed) .{0,40}etf|exchange hack|crypto hack|capital outflows?|tightens monetary policy|tightening monetary policy)\b/i;
 const risky=/\b(hack(?:ed|s)?|exploit(?:ed|s)?|breach|insolvency|bankruptcy|liquidation cascade|emergency rate|fed (?:decision|rate decision)|fomc statement|monetary policy statement)\b/i;
 function newsSignal(data,symbol,now){
  const sources=data?.sources||{}, live=Object.entries(sources).filter(([,s])=>s.ok&&now-Date.parse(s.lastSuccessAt)>=-5*MIN&&now-Date.parse(s.lastSuccessAt)<=60*MIN).map(x=>x[0]);
@@ -48,13 +48,14 @@ function newsSignal(data,symbol,now){
   if(!(macro||generic||(symbol==='BTCUSDT'?btc:eth)))continue;
   const key=title.toLowerCase().replace(/[^a-z0-9]+/g,'');if(seen.has(key))continue;seen.add(key);
   let p=pos.test(title),n=neg.test(title),r=risky.test(title)&&age<=3*H;
+  if(/\b(no|not|unlikely|rules out|without)\b[^.!?]{0,25}\b(rate cut|rate hike|inflows?|outflows?)\b/i.test(title)){p=false;n=false;}
   let tone=p&&!n?1:n&&!p?-1:0;
   // Recent headlines are weighted more, not interpreted as probability.
   if(age<=12*H){let w=age<=3*H?2:1;if(tone===1)up+=w;if(tone===-1)down+=w;}
   if(r)risk=true;items.push({...i,tone,risk:r});
  }
  const score=up-down, dir=score>=2?1:score<=-2?-1:0, mixed=up>0&&down>0;
- return {live,healthy:live.length>0,items:items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),score,dir,mixed,risk,sources,checked:data?.checkedAt};
+ return {live,healthy:live.some(name=>name==='CoinDesk'||name==='Cointelegraph'),items:items.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)),score,dir,mixed,risk,sources,checked:data?.checkedAt};
 }
 function levels(m,d,price){
  const center=m.p,a=m.atr,half=.25*a;
