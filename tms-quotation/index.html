@@ -75,7 +75,7 @@
 <div class="fee-card"><div class="fee-head"><div><h4>高峰费用</h4><p>进位后计费量 × 单位加价（适用时段内）。</p></div><label class="fee-switch"><input type="checkbox" id="fee-peak-toggle"><span>启用</span></label></div><div id="fee-peak-body" hidden></div></div>
 <h3 class="fee-group-title">增值服务</h3>
 <div class="fee-card"><div class="fee-head"><div><h4>微派服务</h4></div><label class="fee-switch"><input type="checkbox" id="fee-micro-toggle"><span>启用</span></label></div><div id="fee-micro-body" hidden></div></div>
-<div class="fee-card"><div class="fee-head"><div><h4>保价费</h4><p>按单计费。</p></div><label class="fee-switch"><input type="checkbox" id="fee-insure-toggle"><span>启用</span></label></div><div id="fee-insure-body" class="fee-insure" hidden><label class="std-field"><span>每单保价费 <em>*</em></span><div class="fee-price-input"><input id="fee-insure-price" type="number" min="0" step="0.01" placeholder="请输入金额"><span>元/单</span></div></label></div></div>
+<div class="fee-card"><div class="fee-head"><div><h4>保价服务</h4></div><label class="fee-switch"><input type="checkbox" id="fee-insure-toggle"><span>启用</span></label></div><div id="fee-insure-body" hidden></div></div>
 
 </div></section><section class="std-panel std-save-bar" id="std-publish" aria-label="保存报价"><div class="std-body"><div class="std-final-actions"><button class="std-button primary" id="std-publish-button" type="button">提交审批</button><button class="std-button secondary" id="std-save-later" type="button">保存至报价列表</button></div></div></section>
     </div>
@@ -375,17 +375,18 @@ function update(){
 
 // Other fees are quotation-level records, not freight route rows.
 const serviceNames=['木质包装','验货服务','包装服务','加急派送','签字面单及内外包装SN码拍照','签字面单及完整外包装入户拍照'];
+const insuranceNames=['基础保（高价值）','保价（台湾）惠转退','足额保','定额保','基础保'];
 const feeUnits=['元/单','元/票','元/件','元/套','元/kg','元/吨','元/m³'];
-const feeState={peak:false,micro:false,insure:false,peakRows:[],microRows:serviceNames.map(name=>({name,enabled:false,price:''})),insurePrice:''};
+const feeState={peak:false,micro:false,insure:false,peakRows:[],microRows:serviceNames.map(name=>({name,enabled:false,price:''})),insureRows:insuranceNames.map(name=>({name,enabled:false,price:''}))};
 function newPeak(){return {name:'',from:'',to:'',unit:'元/kg',price:''}}
 function feeMoney(v){return String(v??'').trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0}
 function feeErrors(){let e=[];
  if(feeState.peak){if(!feeState.peakRows.length)e.push('请添加高峰时段');feeState.peakRows.forEach((r,i)=>{let p='高峰费用第 '+(i+1)+' 行：';if(!r.name.trim())e.push(p+'请填写高峰名称');if(!r.from||!r.to||r.from>r.to)e.push(p+'请填写有效起止日期');if(!r.unit)e.push(p+'请选择计费单位');if(!feeMoney(r.price))e.push(p+'请填写有效单位加价')})}
  if(feeState.micro){let chosen=feeState.microRows.filter(r=>r.enabled);if(!chosen.length)e.push('请选择至少一项微派服务');chosen.forEach(r=>{if(!feeMoney(r.price))e.push('请填写'+r.name+'的每单价格')})}
- if(feeState.insure&&!feeMoney(feeState.insurePrice))e.push('请填写每单保价费');
+ if(feeState.insure){let chosen=feeState.insureRows.filter(r=>r.enabled);if(!chosen.length)e.push('请选择至少一项保价服务');chosen.forEach(r=>{if(!feeMoney(r.price))e.push('请填写'+r.name+'的每单价格')})}
  return e
 }
-function feeQuotes(){let a=[];if(feeState.peak)feeState.peakRows.forEach(r=>a.push({category:'附加费用',type:'peak',name:r.name.trim(),validFrom:r.from,validTo:r.to,unit:r.unit,price:feeMoney(r.price)?Number(r.price):null,calculation:'命中时段×计费量'}));if(feeState.micro)feeState.microRows.filter(r=>r.enabled).forEach(r=>a.push({category:'微派服务',type:'micro',name:r.name,unit:'元/单',price:feeMoney(r.price)?Number(r.price):null}));if(feeState.insure)a.push({category:'保价服务',type:'insurance',name:'保价费',unit:'元/单',price:feeMoney(feeState.insurePrice)?Number(feeState.insurePrice):null});return a}
+function feeQuotes(){let a=[];if(feeState.peak)feeState.peakRows.forEach(r=>a.push({category:'附加费用',type:'peak',name:r.name.trim(),validFrom:r.from,validTo:r.to,unit:r.unit,price:feeMoney(r.price)?Number(r.price):null,calculation:'命中时段×计费量'}));if(feeState.micro)feeState.microRows.filter(r=>r.enabled).forEach(r=>a.push({category:'微派服务',type:'micro',name:r.name,unit:'元/单',price:feeMoney(r.price)?Number(r.price):null}));if(feeState.insure)feeState.insureRows.filter(r=>r.enabled).forEach(r=>a.push({category:'保价服务',type:'insurance',name:r.name,unit:'元/单',price:feeMoney(r.price)?Number(r.price):null}));return a}
 function feeField(group,i,k,value,type='text',placeholder=''){return '<input type="'+type+'" data-fee-group="'+group+'" data-fee-index="'+i+'" data-fee-key="'+k+'" value="'+esc(value)+'" '+(type==='number'?'min="0" step="0.01" ':'')+'placeholder="'+esc(placeholder)+'" aria-label="'+esc(k==='price'?'价格':k==='from'?'生效日期':k==='to'?'失效日期':k==='remark'?'备注':'费用名称')+'">'}
 function feeSelect(group,i,r){return '<select data-fee-group="'+group+'" data-fee-index="'+i+'" data-fee-key="unit" aria-label="价格单位">'+option(feeUnits,r.unit)+'</select>'}
 function updateFeeCount(){let n=feeQuotes().length,err=feeErrors();let p=$('#fee-count');p.textContent=err.length?err.length+' 项待填写':n?'已配置 '+n+' 项':'选填';p.className='std-panel-state '+(err.length?'warn':n?'good':'')}
@@ -393,13 +394,12 @@ function renderFees(){
  for(let k of ['peak','micro','insure']){$('#fee-'+k+'-toggle').checked=feeState[k];$('#fee-'+k+'-body').hidden=!feeState[k]}
  $('#fee-peak-body').innerHTML='<div class="fee-scroll"><table class="fee-table"><thead><tr><th>高峰名称</th><th>生效日期</th><th>失效日期</th><th>价格单位</th><th>单位加价</th><th>操作</th></tr></thead><tbody>'+feeState.peakRows.map((r,i)=>'<tr><td>'+feeField('peak',i,'name',r.name,'text','例如：春节')+'</td><td>'+feeField('peak',i,'from',r.from,'date')+'</td><td>'+feeField('peak',i,'to',r.to,'date')+'</td><td>'+feeSelect('peak',i,r)+'</td><td>'+feeField('peak',i,'price',r.price,'number','输入金额')+'</td><td><button type="button" class="fee-remove" data-fee-remove="peak" data-fee-index="'+i+'">删除</button></td></tr>').join('')+'</tbody></table></div><button type="button" class="std-button secondary small fee-add" data-fee-add="peak">＋ 添加高峰时段</button>';
  $('#fee-micro-body').innerHTML='<div class="fee-services">'+feeState.microRows.map((r,i)=>'<div class="fee-service '+(r.enabled?'chosen':'')+'"><label><input type="checkbox" data-fee-micro="'+i+'" '+(r.enabled?'checked':'')+'><span>'+esc(r.name)+'</span></label><div class="fee-price-input"><input type="number" min="0" step="0.01" data-fee-group="micro" data-fee-index="'+i+'" data-fee-key="price" value="'+esc(r.price)+'" placeholder="输入金额" '+(r.enabled?'':'disabled')+' aria-label="'+esc(r.name)+'价格"><span>元/单</span></div></div>').join('')+'</div>';
- $('#fee-insure-price').value=feeState.insurePrice;
+ $('#fee-insure-body').innerHTML='<div class="fee-services">'+feeState.insureRows.map((r,i)=>'<div class="fee-service '+(r.enabled?'chosen':'')+'"><label><input type="checkbox" data-fee-insure="'+i+'" '+(r.enabled?'checked':'')+'><span>'+esc(r.name)+'</span></label><div class="fee-price-input"><input type="number" min="0" step="0.01" data-fee-group="insure" data-fee-index="'+i+'" data-fee-key="price" value="'+esc(r.price)+'" placeholder="输入金额" '+(r.enabled?'':'disabled')+' aria-label="'+esc(r.name)+'价格"><span>元/单</span></div></div>').join('')+'</div>';
  updateFeeCount()
 }
 function wireFees(){for(let k of ['peak','micro','insure'])$('#fee-'+k+'-toggle').onchange=e=>{feeState[k]=e.target.checked;if(feeState[k]&&k==='peak'&&!feeState.peakRows.length)feeState.peakRows.push(newPeak());renderFees()};
- $('#fee-insure-price').oninput=e=>{feeState.insurePrice=e.target.value;updateFeeCount()};
  let root=$('#std-fees');root.addEventListener('input',e=>{let d=e.target.dataset;if(d.feeGroup){let rows=feeState[d.feeGroup+'Rows'];if(rows?.[+d.feeIndex])rows[+d.feeIndex][d.feeKey]=e.target.value;updateFeeCount()}});
- root.addEventListener('change',e=>{let d=e.target.dataset;if(d.feeMicro!==undefined){feeState.microRows[+d.feeMicro].enabled=e.target.checked;renderFees()}else if(d.feeGroup){let rows=feeState[d.feeGroup+'Rows'];if(rows?.[+d.feeIndex])rows[+d.feeIndex][d.feeKey]=e.target.value;updateFeeCount()}});
+ root.addEventListener('change',e=>{let d=e.target.dataset;if(d.feeMicro!==undefined){feeState.microRows[+d.feeMicro].enabled=e.target.checked;renderFees()}else if(d.feeInsure!==undefined){feeState.insureRows[+d.feeInsure].enabled=e.target.checked;renderFees()}else if(d.feeGroup){let rows=feeState[d.feeGroup+'Rows'];if(rows?.[+d.feeIndex])rows[+d.feeIndex][d.feeKey]=e.target.value;updateFeeCount()}});
  root.addEventListener('click',e=>{let d=e.target.dataset;if(d.feeAdd==='peak'){feeState.peakRows.push(newPeak());renderFees()}else if(d.feeRemove==='peak'){feeState.peakRows.splice(+d.feeIndex,1);renderFees()}});
  renderFees()
 }
