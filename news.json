@@ -1,30 +1,100 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-30T15:20:10.658838+00:00",
+  "checkedAt": "2026-12-30T21:30:30.372520+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2026-12-30T15:20:10.658838+00:00",
+      "lastSuccessAt": "2026-12-30T21:30:30.372520+00:00",
       "count": 15
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2026-12-30T15:20:10.658838+00:00",
+      "lastSuccessAt": "2026-12-30T21:30:30.372520+00:00",
       "count": 30
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2026-12-30T15:20:10.658838+00:00",
-      "count": 0
+      "lastSuccessAt": "2026-12-30T21:30:30.372520+00:00",
+      "count": 1
     }
   },
   "items": [
+    {
+      "source": "Cointelegraph",
+      "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+      "url": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T20:04:25+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+      "url": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T19:38:27+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "FOMC minutes show Fed going full hawk; Nasdaq sinks to session low",
+      "url": "https://www.coindesk.com/markets/2026/12/30/fomc-minutes-show-fed-going-full-hawk-nasdaq-sinks-to-session-low",
+      "publishedAt": "2026-12-30T19:32:04+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+      "url": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T19:09:45+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Federal Reserve",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "publishedAt": "2026-12-30T19:00:00+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bittensor co-founder pledges to repay users after $39M hack",
+      "url": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T18:25:50+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "New York says new stablecoin regime meets GENIUS Act standards",
+      "url": "https://www.coindesk.com/policy/2026/12/30/new-york-says-new-stablecoin-regime-meets-genius-act-standards",
+      "publishedAt": "2026-12-30T16:47:55+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+      "url": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T16:21:32+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+      "url": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T15:59:01+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
+    },
     {
       "source": "CoinDesk",
       "title": "Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds",
       "url": "https://www.coindesk.com/business/2026/12/30/coinbase-says-solana-deposit-bug-behind-usd87-5-million-hack-of-corporate-funds",
       "publishedAt": "2026-12-30T15:11:40+00:00",
       "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Crypto Long & Short: 10 crypto predictions for 2027 and a report card for 2026",
+      "url": "https://www.coindesk.com/coindesk-indices/2026/12/30/crypto-long-and-short-10-crypto-predictions-for-2027-and-a-report-card-for-2026",
+      "publishedAt": "2026-12-30T15:00:53+00:00",
+      "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
     },
     {
       "source": "Cointelegraph",
@@ -549,20 +619,6 @@
       "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
       "url": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-28T01:41:23+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "How to talk to journalists: State of Crypto",
-      "url": "https://www.coindesk.com/policy/2026/12/27/how-to-talk-to-journalists-state-of-crypto",
-      "publishedAt": "2026-12-27T19:30:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "The $10B question: Where is crypto safe after 2026?",
-      "url": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-27T18:00:00+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     }
   ]
