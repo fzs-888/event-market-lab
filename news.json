@@ -1,24 +1,80 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-31T09:18:12.945209+00:00",
+  "checkedAt": "2026-12-31T17:23:32.644007+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
+      "lastSuccessAt": "2026-12-31T17:23:32.644007+00:00",
       "count": 15
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
+      "lastSuccessAt": "2026-12-31T17:23:32.644007+00:00",
       "count": 30
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
+      "lastSuccessAt": "2026-12-31T17:23:32.644007+00:00",
       "count": 1
     }
   },
   "items": [
+    {
+      "source": "Cointelegraph",
+      "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk",
+      "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T16:59:29+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes",
+      "url": "https://www.coindesk.com/markets/2026/12/31/nye-day-massacre-bond-market-melts-down-hitting-bitcoin-as-trump-approves-copper-tariffs-mulls-iran-strikes",
+      "publishedAt": "2026-12-31T16:02:46+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Crypto for Advisors: Crypto is about to get boring, and that's a good thing",
+      "url": "https://www.coindesk.com/coindesk-indices/2026/12/31/crypto-for-advisors-crypto-is-about-to-get-boring-and-that-s-a-good-thing",
+      "publishedAt": "2026-12-31T16:02:11+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Crypto's center of gravity moves to New York",
+      "url": "https://www.coindesk.com/tokenization/2026/12/30/crypto-s-center-of-gravity-moves-to-new-york",
+      "publishedAt": "2026-12-31T15:00:00+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T14:10:18+00:00",
+      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+      "url": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T12:40:29+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+      "url": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T12:30:00+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+      "url": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T10:25:50+00:00",
+      "firstSeenAt": "2026-12-31T17:23:32.644007+00:00"
+    },
     {
       "source": "Cointelegraph",
       "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
@@ -32,13 +88,6 @@
       "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
       "publishedAt": "2026-12-31T07:29:15+00:00",
       "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-31T06:00:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     },
     {
       "source": "Cointelegraph",
@@ -217,7 +266,7 @@
     },
     {
       "source": "Cointelegraph",
-      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
       "url": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-30T10:25:56+00:00",
       "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
@@ -535,83 +584,6 @@
       "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
       "url": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-28T19:17:10+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
-      "url": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T16:43:29+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
-      "url": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T14:17:03+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Vietnam grants first crypto exchange license to SCEX",
-      "url": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T13:48:41+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
-      "url": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T13:02:24+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
-      "url": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T12:16:09+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Can crypto self-custody survive the next decade?",
-      "url": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T12:00:00+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "UK clarifies when 0.5% transfer tax applies to tokenized funds",
-      "url": "https://cointelegraph.com/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T11:56:31+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
-      "url": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T11:39:47+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
-      "url": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T10:36:35+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Lido moves $400 million in ether after contractor breach cuts staking returns",
-      "url": "https://www.coindesk.com/markets/2026/12/28/lido-moves-usd400-million-in-ether-after-contractor-breach-cuts-staking-returns",
-      "publishedAt": "2026-12-28T10:20:49+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
-      "url": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T10:02:14+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     }
   ]
