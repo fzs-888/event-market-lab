@@ -70,7 +70,7 @@
   <main class="std-shell"><header class="std-head"><div><h1>新建客户报价</h1></div><div class="std-head-actions"><span class="std-status" id="std-page-status">未保存</span></div></header>
     <nav class="std-steps" aria-label="报价配置流程"><button class="std-step active" data-std-target="std-basic" type="button"><span class="std-step-num">01</span><span><strong>基本信息</strong></span></button><button class="std-step " data-std-target="std-source" type="button"><span class="std-step-num">02</span><span><strong>配送报价</strong></span></button><button class="std-step " data-std-target="std-fees" type="button"><span class="std-step-num">03</span><span><strong>其他费用</strong></span></button><button class="std-step " data-std-target="std-publish" type="button"><span class="std-step-num">04</span><span><strong>保存报价</strong></span></button></nav>
     <div class="std-flow">
-      <section class="std-panel" id="std-basic"><header class="std-panel-head"><span class="std-index">01</span><div><h2>基本信息</h2></div><span class="std-panel-state">必填</span></header><div class="std-body"><div class="std-form-grid"><div class="std-field"><span id="std-carrier-label">物流公司 <em>*</em></span><details class="std-multi" id="std-carrier"><summary aria-labelledby="std-carrier-label std-carrier-text"><span id="std-carrier-text">请选择物流公司</span><span class="std-multi-arrow" aria-hidden="true">⌄</span></summary><div class="std-multi-menu"><label><input type="checkbox" value="顺丰速运"><span>顺丰速运</span></label><label><input type="checkbox" value="圆通速递"><span>圆通速递</span></label><label><input type="checkbox" value="德邦快运"><span>德邦快运</span></label><label><input type="checkbox" value="京东物流"><span>京东物流</span></label><label><input type="checkbox" value="安能物流"><span>安能物流</span></label></div></details></div><label class="std-field"><span>产品类型 <em>*</em></span><select id="std-product" aria-label="默认产品类型（单选）"><option>集配经济达-微小件</option><option>集配经济达-小件</option><option selected>集配特快-小件</option><option>集配-中件</option><option>集配经济达-大件</option><option>集配特快-大件</option><option>集配特惠送</option></select></label><div class="std-field"><span>有效期 <em>*</em></span><span class="std-date"><input id="std-from" type="date" value="2026-09-01"><span>至</span><input id="std-to" type="date" value="2026-12-31"></span></div></div></div></section><section class="std-panel" id="std-source"><header class="std-panel-head"><span class="std-index">02</span><div><h2>配送报价</h2></div><span class="std-panel-state" id="std-source-state">待识别</span></header><div class="std-body"><div class="std-source-top"><strong class="std-upload-heading">导入原始报价表</strong><div class="std-actions"><button class="std-button secondary small" id="std-download-template" type="button">下载参考模板</button></div></div><div id="std-template-view"><div class="std-upload"><div class="std-drop" id="std-upload-card" data-upload-state="empty"><input id="std-file" type="file" accept=".xlsx,.csv" hidden><div class="std-upload-inner"><label class="std-upload-click" for="std-file"><span class="std-drop-icon" id="std-upload-icon">↑</span><span class="std-upload-copy"><strong id="std-file-name">点击或拖入现有报价表</strong><small id="std-file-detail" aria-live="polite">支持 XLSX / CSV · 最大 20MB</small></span><span class="std-reupload" id="std-upload-action" hidden>重新上传</span></label><button type="button" class="std-button secondary small std-remove-file" id="std-remove-file" hidden>删除表格</button></div></div></div></div><div class="quote-subsection" id="std-mapping"><div class="quote-subheading"><div><h3>配送报价明细</h3></div><span class="std-panel-state warn" id="std-mapping-state">等待导入</span></div><div class="quote-subbody"><div id="smart-empty" class="smart-empty">上传报价 Excel 后展示识别结果。</div><div id="smart-result" hidden><div id="smart-quote-select" class="smart-quote-select"></div><div id="smart-sheets" class="smart-sheets"></div><p class="smart-help">单位修改仅应用于当前报价，不换算数值。</p><div id="smart-overview" class="smart-overview"></div><div class="smart-config" id="smart-config"></div><div id="smart-notes" class="smart-notes"></div><div class="smart-tools"><div class="smart-filters"><select id="smart-origin"></select><input id="smart-search" placeholder="搜索发货地 / 目的地"></div><div class="std-actions"><button id="smart-manual" class="std-button secondary small" hidden>手动补充映射</button><button id="smart-raw" class="std-button secondary small">查看原始表格</button><button id="smart-export" class="std-button secondary small">导出明细</button></div></div><div id="smart-manual-panel" hidden class="std-summary-card"></div><div class="std-table-wrap smart-scroll" id="smart-table"></div><div class="smart-pagination" id="smart-pagination"></div><div class="smart-continue"><span id="smart-issue" class="std-badge">待确认</span></div></div></div></div></div></section><section class="std-panel" id="std-fees"><header class="std-panel-head"><span class="std-index">03</span><div><h2>其他费用</h2><p>未启用的费用不计费。</p></div><span class="std-panel-state" id="fee-count">选填</span></header><div class="std-body fee-body">
+      <section class="std-panel" id="std-basic"><header class="std-panel-head"><span class="std-index">01</span><div><h2>基本信息</h2></div><span class="std-panel-state">必填</span></header><div class="std-body"><div class="std-form-grid"><div class="std-field"><span id="std-carrier-label">物流公司 <em>*</em></span><details class="std-multi" id="std-carrier"><summary aria-labelledby="std-carrier-label std-carrier-text"><span id="std-carrier-text">请选择物流公司</span><span class="std-multi-arrow" aria-hidden="true">⌄</span></summary><div class="std-multi-menu"><label><input type="checkbox" value="顺丰速运"><span>顺丰速运</span></label><label><input type="checkbox" value="圆通速递"><span>圆通速递</span></label><label><input type="checkbox" value="德邦快运"><span>德邦快运</span></label><label><input type="checkbox" value="京东物流"><span>京东物流</span></label><label><input type="checkbox" value="安能物流"><span>安能物流</span></label></div></details></div><label class="std-field"><span>产品类型 <em>*</em></span><select id="std-product" aria-label="默认产品类型（单选）"><option>集配经济达-微小件</option><option>集配经济达-小件</option><option selected>集配特快-小件</option><option>集配-中件</option><option>集配经济达-大件</option><option>集配特快-大件</option><option>集配特惠送</option></select></label><div class="std-field"><span>有效期 <em>*</em></span><span class="std-date"><input id="std-from" type="date" value="2026-09-01"><span>至</span><input id="std-to" type="date" value="2026-12-31"></span></div></div></div></section><section class="std-panel" id="std-source"><header class="std-panel-head"><span class="std-index">02</span><div><h2>配送报价</h2></div><span class="std-panel-state" id="std-source-state">待识别</span></header><div class="std-body"><div class="std-source-top"><strong class="std-upload-heading">导入原始报价表</strong><div class="std-actions"><button class="std-button secondary small" id="std-download-template" type="button">下载参考模板</button></div></div><div id="std-template-view"><div class="std-upload"><div class="std-drop" id="std-upload-card" data-upload-state="empty"><input id="std-file" type="file" accept=".xlsx,.csv" hidden><div class="std-upload-inner"><label class="std-upload-click" for="std-file"><span class="std-drop-icon" id="std-upload-icon">↑</span><span class="std-upload-copy"><strong id="std-file-name">点击或拖入现有报价表</strong><small id="std-file-detail" aria-live="polite">支持 XLSX / CSV · 最大 20MB</small></span><span class="std-reupload" id="std-upload-action" hidden>重新上传</span></label><button type="button" class="std-button secondary small std-remove-file" id="std-remove-file" hidden>删除表格</button></div></div></div></div><div class="quote-subsection" id="std-mapping"><div class="quote-subheading"><div><h3>配送报价明细</h3></div><span class="std-panel-state warn" id="std-mapping-state">等待导入</span></div><div class="quote-subbody"><div id="smart-empty" class="smart-empty">上传报价 Excel 后展示识别结果。</div><div id="smart-result" hidden><div id="smart-quote-select" class="smart-quote-select"></div><div id="smart-sheets" class="smart-sheets"></div><p class="smart-help">单位修改仅应用于当前报价，不换算数值。</p><div id="smart-overview" class="smart-overview"></div><div class="smart-config" id="smart-config"></div><div id="smart-notes" class="smart-notes"></div><div class="smart-tools"><div class="smart-filters"><select id="smart-origin"></select><input id="smart-search" placeholder="搜索发货地 / 目的地"></div><div class="std-actions"><button id="smart-manual" class="std-button secondary small" hidden>手动补充映射</button><button id="smart-raw" class="std-button secondary small">查看原始表格</button><button id="smart-export" class="std-button secondary small">导出明细</button></div></div><div id="smart-manual-panel" hidden class="std-summary-card"></div><div id="review-tabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"></div><div class="std-table-wrap smart-scroll" id="smart-table"></div><div class="smart-pagination" id="smart-pagination"></div><div class="smart-continue"><span id="smart-issue" class="std-badge">待确认</span></div></div></div></div></div></section><section class="std-panel" id="std-fees"><header class="std-panel-head"><span class="std-index">03</span><div><h2>其他费用</h2><p>未启用的费用不计费。</p></div><span class="std-panel-state" id="fee-count">选填</span></header><div class="std-body fee-body">
 <h3 class="fee-group-title">附加费用</h3>
 <div class="fee-card"><div class="fee-head"><div><h4>高峰费用</h4><p>进位后计费量 × 单位加价（适用时段内）。</p></div><label class="fee-switch"><input type="checkbox" id="fee-peak-toggle"><span>启用</span></label></div><div id="fee-peak-body" hidden></div></div>
 <h3 class="fee-group-title">增值服务</h3>
@@ -288,14 +288,14 @@ function recognizeSheet(s){
    let dir='';for(let rr=r+spec.depth-1;rr>=r;rr--){let p=get(rr,spec.c);if(/逆向/.test(p)&&!/正逆向|逆向同价/.test(p))dir='逆向';else if(/正向/.test(p))dir='正向'}
    // retain exact sequence for repeated unmerged direction labels
    if(!dir&&previousSpec&&spec.kind==='extra')dir=previousSpec.dir;
-   spec.dir=dir||(/逆向/.test(get(r-1,first))?'逆向':'正向');previousSpec=spec;groups.get(group).push(spec);
+   spec.dir=dir||(/逆向/.test(get(r-1,first))&&!/正逆向|逆向同价/.test(get(r-1,first))?'逆向':'正向');previousSpec=spec;groups.get(group).push(spec);
   }
-  for(let [g,cs] of groups){
+  for(let [g,cs] of groups){if(/\d+(?:\.\d+)?折/.test(g)&&[...groups.keys()].some(a=>/原价|官价/.test(a)))continue;
    // explicit unknown units remain editable; inherit only from same pricing group.
    let reference=cs.filter(x=>['minimum','threshold'].includes(x.kind));cs=cs.filter(x=>!['minimum','threshold'].includes(x.kind));if(!cs.length)continue;let known=cs.find(x=>x.measure)?.measure|| (cs.some(x=>x.kind==='first'||x.kind==='extra')?'kg':'');
    let calcCol=Array.from({length:b.end},(_,i)=>i).find(i=>/^(收费方式|计费方式|计价方式)$/.test(headerNorm(rawget(r,i))))??-1;cs=cs.map((x,i)=>({...x,id:i,label:x.dir==='逆向'?'逆向 '+x.label:x.label,kind:calcCol>=0&&x.kind==='tier'?'extra':x.kind,measure:x.measure||(['tier','first','extra'].includes(x.kind)?known:''),unit:x.unit||(calcCol>=0&&x.kind==='tier'?'元/kg':'')}));
    // if first + exactly one extra per direction, keep existing paired UI; otherwise show all source columns explicitly.
-   let dirs=[...new Set(cs.map(x=>x.dir))],simpleWeight=cs.every(x=>['first','extra'].includes(x.kind))&&dirs.every(dir=>cs.filter(x=>x.dir===dir&&x.kind==='first').length===1&&cs.filter(x=>x.dir===dir&&x.kind==='extra').length===1)&&cs.every(x=>x.kind!=='extra'||x.start===undefined);
+   for(let x of cs)if(x.kind==='extra'&&x.start===0&&/[≤<]/.test(x.label)){let a=cs.find(y=>y.dir===x.dir&&y.kind==='first'&&y.measure===x.measure);if(a?.firstWeight>0&&a.firstWeight<x.end)x.start=a.firstWeight}let dirs=[...new Set(cs.map(x=>x.dir))],simpleWeight=cs.every(x=>['first','extra'].includes(x.kind))&&dirs.every(dir=>cs.filter(x=>x.dir===dir&&x.kind==='first').length===1&&cs.filter(x=>x.dir===dir&&x.kind==='extra').length===1)&&cs.every(x=>x.kind!=='extra'||x.start===undefined);
    let tierOnly=cs.every(x=>x.kind==='tier'&&x.start!==undefined),flatOnly=cs.length===1&&cs[0].kind==='flat'&&!cs[0].measure,type=simpleWeight?'weight':tierOnly?'tier':flatOnly?'flat':'matrix';
    // Across repeated route blocks use a stable signature for the group.
    let signature=JSON.stringify([g,type,cs.map(x=>[x.kind,x.label,x.dir])]),f=out.get(signature);
@@ -310,7 +310,7 @@ function recognizeSheet(s){
     if(!ov&&!title)continue;
     let vals=cs.map(x=>rawget(rr,x.c)),some=vals.some(valid);
     // Template structure can contain all blank price cells; do not include narrative footer rows.
-    if(!some&&vals.some(v=>v&&!valid(v))){if(dv.length>80||/说明|备注|报价表/.test(dv))break;}
+    if(!some&&/详见|参见|参考附件|另见|始发全国区域/.test([dv,ov,...vals].join(' ')))continue;if(!some&&vals.some(v=>v&&!valid(v))){if(dv.length>80||/说明|备注|报价表/.test(dv))break;}
     if(!some&&!/^[\p{Script=Han}、，,\/\s()（）\d-]+$/u.test(dv))continue;
     hasData=true;
     for(let origin of split(ov||title))for(let destination of split(dv)){
@@ -325,7 +325,7 @@ function recognizeSheet(s){
  let results=[...out.values()].filter(f=>f.rows.length);
  // Preserve incomplete/unsupported sheets for manual mapping only when no freight was recognized.
  if(!results.length)return [empty()];
- for(let f of results){let seen=new Map(),dedup=[];for(let row of f.rows){let k=JSON.stringify([row.origin,row.destination,row.rules.map(r=>[r.type,r.direction,r.header,r.price,r.firstPrice,r.extraPrice,r.start,r.end,r.unit,r.measure]),row.reference?.map(x=>[x.label,x.value])]);let old=seen.get(k);if(old)continueseen.set(k,row);dedup.push(row)}if(dedup.length<f.rows.length)f.d.warnings.push({message:'完全相同的线路及价格已合并 '+(f.rows.length-dedup.length)+' 条，其他冲突价格保留供确认'});f.rows=dedup;if(f.columns?.some(x=>x.needsBound))f.d.warnings.push({message:'原表区间单位混用，请修正对应区间表头'});if(f.d.type==='matrix')f.d.warnings.push({message:'保留各价格列原始计价口径；分段续重、最低收费等需按原报价确认，未自动推断计费引擎规则。'});}
+ for(let f of results){let seen=new Map(),dedup=[];for(let row of f.rows){let k=JSON.stringify([row.origin,row.destination,row.rules.map(r=>[r.type,r.direction,r.header,r.firstWeight,r.calculation,r.price,r.firstPrice,r.extraPrice,r.start,r.end,r.unit,r.measure]),row.reference?.map(x=>[x.label,x.value])]);let old=seen.get(k);if(old)continue;seen.set(k,true);dedup.push(row)}if(dedup.length<f.rows.length)f.d.warnings.push({message:'完全相同的线路及价格已合并 '+(f.rows.length-dedup.length)+' 条，其他冲突价格保留供确认'});f.rows=dedup;if(f.columns?.some(x=>x.needsBound))f.d.warnings.push({message:'原表区间单位混用，请修正对应区间表头'});if(f.d.type==='matrix')f.d.warnings.push({message:'保留各价格列原始计价口径；分段续重、最低收费等需按原报价确认，未自动推断计费引擎规则。'});}
  return results;
 }
 
@@ -338,14 +338,70 @@ const cur=()=>data[active];
 const selectedQuotes=()=>data.filter(x=>x.selected);
 const productOptions=()=>Array.from($('#std-product').options).map(x=>x.value);
 function inferProduct(name){return productOptions().find(p=>name.includes(p))||''}
+
+let review='all';
+function checkRates(f){
+ const buckets=new Map(), seen=new Map(), marks=new Map(), warn=new Set(), bad=new Set();
+ function mark(i,j,k,msg,critical=false){
+  let key=i+'-'+j+'-'+k;
+  if(critical||!marks.has(key))marks.set(key,{msg,critical});
+  (critical?bad:warn).add(i)
+ }
+ const areas=['上海江苏浙江安徽福建江西山东','北京天津河北山西内蒙古','广东广西海南','河南湖北湖南','辽宁吉林黑龙江','重庆四川贵州云南西藏','陕西甘肃青海宁夏新疆'];
+ f.rows.forEach((row,i)=>{
+  let zone=row.region||areas.find(a=>row.destination.length>=2&&a.includes(row.destination.replace(/省$|市$/,'')))||'';
+  let last=new Map();
+  let sorted=row.rules.map((r,j)=>({r,j})).filter(({r})=>r.start!=null&&r.end!=null).sort((a,b)=>a.r.start-b.r.start);
+  const high=new Map();
+  for(let {r,j} of sorted){
+   let t=r.type+r.direction,prev=high.get(t);
+   if(prev&&prev.r.end>r.start){mark(i,j,'price','同一线路计费区间重叠',true);mark(i,prev.j,'price','同一线路计费区间重叠',true)}
+   if(!prev||r.end>prev.r.end)high.set(t,{r,j})
+  }
+  row.rules.forEach((r,j)=>{
+   let tag=JSON.stringify([row.origin,r.direction,r.type,r.firstWeight,r.start,r.end,ruleMeasure(f,r),ruleUnit(f,r),r.columnId]);
+   let id=JSON.stringify([tag,row.destination]);
+   let keys=r.type==='首重续重'?['firstPrice','extraPrice']:['price'];
+   if(seen.has(id)){
+    let [a,b]=seen.get(id);
+    for(let k of keys){mark(a,b,k,'同一线路存在重复或冲突价格，请核对并移除重复项',true);mark(i,j,k,'同一线路存在重复或冲突价格，请核对并移除重复项',true)}
+   }else seen.set(id,[i,j]);
+   for(let k of keys){
+    let v=r[k];
+    if(v==null||v===''||!Number.isFinite(+v)||+v<0){mark(i,j,k,'请填写非负价格',true);continue}
+    if(zone){
+     let key=JSON.stringify([zone,tag,k]);
+     if(!buckets.has(key))buckets.set(key,[]);
+     buckets.get(key).push([+v,i,j,k])
+    }
+    if(r.type==='区间报价'&&!/\/(kg|克|吨|m³)/i.test(ruleUnit(f,r))){
+     let prev=last.get(r.direction);
+     if(prev&&prev.end<=r.start&&prev.price>v)mark(i,j,k,'固定总价低于上一档 '+prev.price+' 元，请核实');
+     last.set(r.direction,r)
+    }
+   }
+  })
+ });
+ for(let group of buckets.values()){
+  if(group.length<5)continue;
+  group.sort((a,b)=>a[0]-b[0]);let n=group.length,mid=(group[n>>1][0]+group[(n-1)>>1][0])/2;
+  if(!mid)continue;
+  for(let [v,i,j,k] of group)if(v>mid*3||v<mid/3){
+   let decimal=[10,100,.1,.01].some(a=>Math.abs(v*a/mid-1)<=.2);
+   mark(i,j,k,'同类价格中位数为 '+Number(mid.toFixed(4))+'，请核实'+(decimal?'小数点位置':'价格'))
+  }
+ }
+ return {marks,warn,bad}
+}
+
 function renderQuoteSelection(){
  let chosen=selectedQuotes(),eligible=data.filter(x=>x.rows.length),f=cur(),fallback=$('#std-product').value;
  let cards=data.map((x,i)=>{
   let current=i===active,yes=!!x.rows.length,product=x.product||fallback;
-  return '<article class="q-card '+(current?'active':'')+'"><button type="button" class="q-open" data-sheet="'+i+'" aria-pressed="'+current+'" aria-label="查看报价'+(i+1)+' '+esc(x.title||x.s.name)+'"><span class="q-card-title"><span>报价'+(i+1)+'</span>'+(current?'<span class="q-current">● 当前查看</span>':'')+'</span><strong class="q-name">'+esc(x.title||x.s.name)+'</strong><span class="q-meta">'+(yes?esc(x.displayMode||modes[x.d.type])+' · '+x.rows.length+' 条线路':'未识别，可手动补充')+'</span></button><div class="q-card-footer"><span class="q-product-name" title="'+esc(product)+'">'+esc(product)+'</span><label class="q-include"><input type="checkbox" data-quote-check="'+i+'" '+(x.selected?'checked':'')+' '+(!yes?'disabled':'')+' aria-label="导入报价'+(i+1)+'"> 导入</label></div></article>';
+  return '<article class="q-card '+(current?'active':'')+'"><button type="button" class="q-open" data-sheet="'+i+'" aria-pressed="'+current+'" aria-label="查看明细'+(i+1)+' '+esc(x.title||x.s.name)+'"><span class="q-card-title"><span>明细'+(i+1)+'</span>'+(current?'<span class="q-current">● 当前查看</span>':'')+'</span><strong class="q-name">'+esc(x.title||x.s.name)+'</strong><span class="q-meta">'+(yes?esc(x.displayMode||modes[x.d.type])+' · '+x.rows.length+' 条线路':'未识别，可手动补充')+'</span></button><div class="q-card-footer"><span class="q-product-name" title="'+esc(product)+'">'+esc(product)+'</span><label class="q-include"><input type="checkbox" data-quote-check="'+i+'" '+(x.selected?'checked':'')+' '+(!yes?'disabled':'')+' aria-label="导入明细'+(i+1)+'"> 导入</label></div></article>';
  }).join('');
- let detail=f?'<div class="q-detail"><div class="q-detail-heading"><strong>报价'+(active+1)+' · 配送报价明细</strong><small>'+esc(f.title||f.s.name)+'</small></div><label class="q-product-edit">产品类型 <select data-quote-product="'+active+'" aria-label="报价'+(active+1)+'的产品类型"><option value="">'+esc(fallback)+'（默认）</option>'+option(productOptions(),f.product||'')+'</select></label></div>':'';
- $('#smart-quote-select').innerHTML='<div class="q-head"><strong>已识别 '+eligible.length+' 份配送报价</strong><div class="q-head-right"><label><input type="checkbox" id="quote-select-all" '+(eligible.length&&eligible.every(x=>x.selected)?'checked':'')+' '+(!eligible.length?'disabled':'')+'> 全选</label><span>已选 '+chosen.length+' 份 · '+chosen.reduce((n,x)=>n+x.rows.length,0)+' 条线路</span></div></div><div class="q-grid">'+cards+'</div><p class="q-hint">点击报价卡片查看明细，取消勾选「导入」即可不生成该份报价。</p>'+detail;
+ let detail=f?'<div class="q-detail"><div class="q-detail-heading"><strong>明细'+(active+1)+' · 配送报价明细</strong><small>'+esc(f.title||f.s.name)+'</small></div><label class="q-product-edit">产品类型 <select data-quote-product="'+active+'" aria-label="明细'+(active+1)+'的产品类型"><option value="">'+esc(fallback)+'（默认）</option>'+option(productOptions(),f.product||'')+'</select></label></div>':'';
+ $('#smart-quote-select').innerHTML='<div class="q-head"><strong>已识别 '+eligible.length+' 组配送明细</strong><div class="q-head-right"><label><input type="checkbox" id="quote-select-all" '+(eligible.length&&eligible.every(x=>x.selected)?'checked':'')+' '+(!eligible.length?'disabled':'')+'> 全选</label><span>已选 '+chosen.length+' 组 · '+chosen.reduce((n,x)=>n+x.rows.length,0)+' 条线路</span></div></div><div class="q-grid">'+cards+'</div><p class="q-hint">勾选的明细合并保存为一份报价。</p>'+detail;
  $('#quote-select-all').indeterminate=chosen.length>0&&chosen.length<eligible.length;
  $('#quote-select-all').onchange=e=>{data.forEach(x=>x.selected=!!x.rows.length&&e.target.checked);renderQuoteSelection();update()};
  $$('[data-quote-check]').forEach(e=>e.onchange=()=>{data[+e.dataset.quoteCheck].selected=e.checked;renderQuoteSelection();update()});
@@ -367,8 +423,8 @@ function clearUploadedTable(){
  uploadStatus('empty','点击或拖入现有报价表','支持 XLSX / CSV · 最大 20MB');update();toast('已删除当前报价表');
 }
 function detectWorkbook(wb,name){
- let results=wb.sheets.flatMap(rowsFromSheet);let recognizedResults=results.filter(x=>x.rows.length);data=(recognizedResults.length?recognizedResults:results).map(x=>({...x,selected:!!x.rows.length,product:inferProduct(x.title||x.s.name),displayMode:''}));active=Math.max(0,data.findIndex(x=>x.rows.length));fileName=name;query='';origin='';page=1;showRaw=false;
- let recognized=data.filter(x=>x.rows.length).length,skipped=wb.sheets.filter(s=>!recognizedResults.some(x=>x.s===s)).length;uploadStatus(recognized?'success':'error',name,wb.sheets.length+' 个工作表 · '+recognized+' 份配送报价'+(skipped?' · '+skipped+' 张非配送或未识别表':'')+(recognized?'':'，请检查报价表后重试'));
+ review='all';let results=wb.sheets.flatMap(rowsFromSheet);let recognizedResults=results.filter(x=>x.rows.length);data=(recognizedResults.length?recognizedResults:results).map(x=>({...x,selected:!!x.rows.length,product:inferProduct(x.title||x.s.name),displayMode:x.rows[0]?.rules.some(r=>r.calculation==='对段加首重')?'对段加首重':x.columns?.length===1&&x.columns[0].unit==='元/kg'?'按量单价':''}));active=Math.max(0,data.findIndex(x=>x.rows.length));fileName=name;query='';origin='';page=1;showRaw=false;
+ let recognized=data.filter(x=>x.rows.length).length,skipped=wb.sheets.filter(s=>!recognizedResults.some(x=>x.s===s)).length;uploadStatus(recognized?'success':'error',name,wb.sheets.length+' 个工作表 · '+recognized+' 组配送明细'+(skipped?' · '+skipped+' 张非配送或未识别表':'')+(recognized?'':'，请检查报价表后重试'));
  $('#std-source-state').textContent=recognized?'已读取':'未识别';$('#std-source-state').className='std-panel-state '+(recognized?'good':'warn');
  render();toast('识别完成，请核对报价线路'); 
 }
@@ -379,7 +435,7 @@ async function file(f){
  try{let wb=/\.csv$/i.test(f.name)?parseCSV((await f.text()).replace(/^\ufeff/,'')):await parseExcel(await f.arrayBuffer());if(id!==token)return;detectWorkbook(wb,f.name)}
  catch(e){if(id!==token)return;console.error('报价导入失败',e);uploadStatus('error',f.name,'文件读取或识别失败：'+String(e.message||e)+'');$('#std-source-state').textContent='识别失败';$('#std-source-state').className='std-panel-state warn';toast('文件读取或识别失败，请重新上传')}
 }
-function setSheet(i){active=+i;page=1;query='';origin='';showRaw=false;render()}
+function setSheet(i){review='all';active=+i;page=1;query='';origin='';showRaw=false;render()}
 // Stable column IDs keep prices attached to their original column when range values change.
 function assignTierKeys(f){for(let row of f.rows){let counts=new Map();for(let rule of row.rules){if(rule.type!=='区间报价')continue;if(rule._tierKey!==undefined)continue;let base=String(rule.start)+'|'+String(rule.end),n=counts.get(base)||0;counts.set(base,n+1);Object.defineProperties(rule,{_tierKey:{value:base+'|'+n},_tierOrder:{value:rule.start}})}}}
 function tiers(f){assignTierKeys(f);return [...new Map(f.rows.flatMap(r=>r.rules).filter(x=>x.type==='区间报价').map(x=>[x._tierKey,x])).values()].sort((a,b)=>a._tierOrder-b._tierOrder)}
@@ -412,7 +468,7 @@ function issues(f){
   if(!x.origin||!x.destination)missingPlace++;
   if(!x.unit)missingUnit++;if(f.d.type!=='flat'&&!x.measure&&x.type!=='固定单价')missingMeasure++;if(x.type==='首重续重'&&(!Number.isFinite(x.firstWeight)||x.firstWeight<=0)&&!errs.includes('请修改表头首重计量值'))errs.push('请修改表头首重计量值');
   const vs=x.type==='首重续重'?[x.firstPrice,x.extraPrice]:[x.price];missing+=vs.filter(v=>v===null||v===''||!Number.isFinite(+v)||+v<0).length;
-  const k=JSON.stringify([x.origin,x.destination,x.direction,x.type,x.start,x.end,x.columnId]);if(seen.has(k)&&errs.length<30)errs.push(x.origin+' → '+x.destination+' 存在重复计费规则');seen.add(k)
+  const k=JSON.stringify([x.origin,x.destination,x.direction,x.type,x.start,x.end,x.columnId,x.unit,x.measure,x.firstWeight]);if(seen.has(k)&&errs.length<30)errs.push(x.origin+' → '+x.destination+' 存在重复计费规则');seen.add(k)
  }
  if(missingPlace)errs.push(missingPlace+' 条规则缺少发货地或目的地');
  if(missingUnit)errs.push('请补充价格单位');
@@ -438,17 +494,20 @@ function renderOverview(f,os){
  let vals=unitValues(f,key),current=vals.length===1?vals[0]:'',mixed=vals.length>1,options=[...new Set([...choices,...vals.filter(Boolean)])];
  return '<select id="'+id+'" aria-label="'+(key==='measure'?'计量单位':'价格单位')+'"><option value="">'+(mixed?'保留原识别（多种）':'请选择')+'</option>'+option(options,current)+'</select>';
  };
- $('#smart-overview').innerHTML='<div><small>计费方式</small><select id="std-display-mode" aria-label="计费方式">'+option([modes.tier,modes.weight,modes.flat,modes.matrix,...(f.d.type==='unsupported'?[modes.unsupported]:[])],f.displayMode||modes[f.d.type])+'</select></div><div><small>计量单位</small>'+(f.d.type==='flat'?'<b>按线路</b>':control('std-factor-unit','measure',f.d.type==='weight'?['kg','吨','克']:measureOptions))+'</div><div><small>价格单位</small>'+control('std-price-unit','unit',priceOptions)+'</div><div><small>发货地 / 线路数</small><b>'+os.length+' 个 / '+f.rows.length+' 条</b></div>';
+ $('#smart-overview').innerHTML='<div><small>计费方式</small><select id="std-display-mode" aria-label="计费方式">'+option([modes.tier,modes.weight,modes.flat,'按量单价','对段加首重',modes.matrix,...(f.d.type==='unsupported'?[modes.unsupported]:[])],f.displayMode||modes[f.d.type])+'</select></div><div><small>计量单位</small>'+(f.d.type==='flat'?'<b>按线路</b>':control('std-factor-unit','measure',f.d.type==='weight'?['kg','吨','克']:measureOptions))+'</div><div><small>价格单位</small>'+control('std-price-unit','unit',priceOptions)+'</div><div><small>发货地 / 线路数</small><b>'+os.length+' 个 / '+f.rows.length+' 条</b></div>';
  $('#std-display-mode').onchange=e=>{f.displayMode=e.target.value;renderQuoteSelection();update()};
  if($('#std-factor-unit'))$('#std-factor-unit').onchange=e=>{f.measure=e.target.value;render()};
  $('#std-price-unit').onchange=e=>{f.unit=e.target.value;render()};
 }
 function renderRows(){
  let f=cur(),d=f.d;
- if(showRaw){$('#smart-table').innerHTML='<table class="std-table smart-table"><thead><tr><th>行</th>'+Array.from({length:f.s.cols},(_,c)=>'<th>'+colName(c)+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:Math.min(100,f.s.rows-(page-1)*100)},(_,i)=>{let r=(page-1)*100+i;return '<tr><td>'+(r+1)+'</td>'+Array.from({length:f.s.cols},(_,c)=>'<td class="smart-raw-cell">'+esc(raw(f.s,r,c))+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';let max=Math.max(1,Math.ceil(f.s.rows/100));$('#smart-pagination').innerHTML='<span>原表共 '+f.s.rows+' 行</span><span><button id="raw-prev" '+(page<=1?'disabled':'')+'>上一页</button> '+page+' / '+max+' <button id="raw-next" '+(page>=max?'disabled':'')+'>下一页</button></span>';$('#raw-prev').onclick=()=>{page--;renderRows()};$('#raw-next').onclick=()=>{page++;renderRows()};return}
- let matrix=d.type==='matrix',ms=matrix?f.columns:[],ts=matrix?[]:tiers(f),ds=matrix?[]:directions(f),weight=d.type==='weight',tier=d.type==='tier',rows=f.rows.map((r,i)=>({r,i})).filter(({r})=>(!origin||r.origin===origin)&&(!query||(r.origin+' '+r.destination).includes(query)));
+ let bar=$('#review-tabs');bar.replaceChildren();if(showRaw){$('#smart-table').innerHTML='<table class="std-table smart-table"><thead><tr><th>行</th>'+Array.from({length:f.s.cols},(_,c)=>'<th>'+colName(c)+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:Math.min(100,f.s.rows-(page-1)*100)},(_,i)=>{let r=(page-1)*100+i;return '<tr><td>'+(r+1)+'</td>'+Array.from({length:f.s.cols},(_,c)=>'<td class="smart-raw-cell">'+esc(raw(f.s,r,c))+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';let max=Math.max(1,Math.ceil(f.s.rows/100));$('#smart-pagination').innerHTML='<span>原表共 '+f.s.rows+' 行</span><span><button id="raw-prev" '+(page<=1?'disabled':'')+'>上一页</button> '+page+' / '+max+' <button id="raw-next" '+(page>=max?'disabled':'')+'>下一页</button></span>';$('#raw-prev').onclick=()=>{page--;renderRows()};$('#raw-next').onclick=()=>{page++;renderRows()};return}
+ let audit=checkRates(f);f.badCount=audit.bad.size;
+ for(let [key,label,n] of [['all','全部线路',f.rows.length],['warn','疑似异常',audit.warn.size],['bad','待处理',audit.bad.size]]){
+ let b=document.createElement('button');b.type='button';b.className='std-button small '+(review===key?'primary':'secondary');b.textContent=label+' ('+n+')';b.onclick=()=>{review=key;page=1;renderRows()};bar.append(b)}
+ let matrix=d.type==='matrix',ms=matrix?f.columns:[],ts=matrix?[]:tiers(f),ds=matrix?[]:directions(f),weight=d.type==='weight',tier=d.type==='tier',rows=f.rows.map((r,i)=>({r,i})).filter(({r,i})=>(review==='all'||audit[review].has(i))&&(!origin||r.origin===origin)&&(!query||(r.origin+' '+r.destination).includes(query)));
  const size=200,max=Math.max(1,Math.ceil(rows.length/size));page=Math.min(page,max);
- const input=(i,k,val,ri=-1)=>'<input class="smart-cell '+(val===null||val===''?'missing':'')+'" aria-label="'+esc(k)+'" data-i="'+i+'" data-ri="'+ri+'" data-k="'+k+'" value="'+esc(val??'')+'" '+(ri>=0?'inputmode="decimal"':'')+' placeholder="待补充">';
+ const input=(i,k,val,ri=-1)=>{let t=audit.marks.get(i+'-'+ri+'-'+k);return '<input '+(t?'title="'+esc(t.msg)+'" style="background:'+(t.critical?'#fee2e2;color:#991b1b':'#fff3c4;color:#92400e')+'"':'')+' class="smart-cell '+(val===null||val===''?'missing':'')+'" aria-label="'+esc(k)+'" data-i="'+i+'" data-ri="'+ri+'" data-k="'+k+'" value="'+esc(val??'')+'" '+(ri>=0?'inputmode="decimal"':'')+' placeholder="待补充">';};
  const editIcon='<span class="header-edit-icon" aria-hidden="true">✎</span>';
  const head=matrix?ms.map((m,i)=>'<th><button type="button" class="smart-header-edit" data-matrix-edit="'+i+'" title="修改表头">'+esc(m.label)+editIcon+'</button><small>'+esc(f.measure||m.measure||'')+' · '+esc(f.unit||m.unit||'待确认')+'</small></th>').join(''):tier?ts.map((t,i)=>'<th><button type="button" class="smart-header-edit" data-tier-edit="'+i+'" aria-label="修改区间 '+esc(t.start)+' 至 '+esc(t.end===Infinity?'+∞':t.end)+'" title="点击修改本列计费区间">'+esc(t.start)+'–'+esc(t.end===Infinity?'+∞':t.end)+editIcon+'</button><small>'+esc(ruleMeasure(f,t)||'待确认')+' · '+esc(ruleUnit(f,t)||'待确认')+'</small></th>').join(''):weight?ds.map((dir,i)=>{let t=f.rows.flatMap(r=>r.rules).find(x=>x.direction===dir)||{};return '<th>'+esc(dir)+'首重<small><button type="button" class="smart-header-edit" data-weight-edit="'+i+'" title="点击修改首重数值" aria-label="修改'+esc(dir)+'首重数值">元 / '+esc(t.firstWeight||'待确认')+esc(ruleMeasure(f,t))+editIcon+'</button></small></th><th>'+esc(dir)+'续重<small>'+esc(ruleUnit(f,t)||'待确认')+'</small></th>'}).join(''):'<th>价格<small>'+esc(unitDisplay(f,'unit'))+'</small></th>';
  let part=rows.slice((page-1)*size,page*size);
@@ -457,7 +516,7 @@ function renderRows(){
  $$('#smart-table [data-matrix-edit]').forEach(el=>el.onclick=()=>{let m=ms[+el.dataset.matrixEdit],v=prompt('修改原表价格列名称 / 数值（保留原价格）',m.label);if(v&&v.trim()){let n=priceSpec(v,m.measure);if((m.start!==undefined||m.needsBound)&&(!n||n.start===undefined||!(n.end>n.start))){toast('请输入有效区间');return}m.label=v.trim();m.needsBound=false;if(n?.firstWeight!==undefined)m.firstWeight=n.firstWeight;if(n&&n.start!==undefined){m.start=n.start;m.end=n.end}for(let row of f.rows)for(let r of row.rules)if(r.columnId===m.id){r.header=m.label;if(n?.firstWeight!==undefined)r.firstWeight=n.firstWeight;if(n&&n.start!==undefined){r.start=n.start;r.end=n.end}}renderRows();update()}});
  $$('#smart-table [data-tier-edit]').forEach(el=>el.onclick=()=>openHeaderEditor(f,ts[+el.dataset.tierEdit]));
  $$('#smart-table [data-weight-edit]').forEach(el=>el.onclick=()=>{let dir=ds[+el.dataset.weightEdit],t=f.rows.flatMap(r=>r.rules).find(r=>r.direction===dir);if(t)openHeaderEditor(f,t,dir)});
- $$('#smart-table input').forEach(el=>el.onchange=()=>{let r=f.rows[+el.dataset.i],ri=+el.dataset.ri,k=el.dataset.k,v=el.value.trim();if(ri<0)r[k]=clean(v);else r.rules[ri][k]=v!==''&&Number.isFinite(+v)&&+v>=0?+v:null;el.classList.toggle('missing',ri<0?!r[k]:r.rules[ri][k]===null);el.classList.add('changed');update()});
+ $$('#smart-table input').forEach(el=>el.onchange=()=>{let r=f.rows[+el.dataset.i],ri=+el.dataset.ri,k=el.dataset.k,v=el.value.trim();if(ri<0)r[k]=clean(v);else r.rules[ri][k]=v!==''&&Number.isFinite(+v)&&+v>=0?+v:null;el.classList.toggle('missing',ri<0?!r[k]:r.rules[ri][k]===null);el.classList.add('changed');update();setTimeout(()=>{if(cur()!==f)return;let next=document.activeElement,focus=next?.matches('#smart-table input')?next.dataset:null;renderRows();update();if(focus)$('#smart-table input[data-i=\"'+focus.i+'\"][data-ri=\"'+focus.ri+'\"][data-k=\"'+focus.k+'\"]')?.focus()},0)});
  $$('[data-remove]').forEach(b=>b.onclick=()=>{if(confirm('确认从当前报价中移除这条线路？原始表格不受影响。')){f.rows.splice(+b.dataset.remove,1);render()}});
  $('#smart-pagination').innerHTML='<span>共 '+rows.length+' 条线路 · 表头、单元格可修改</span><span><button id="smart-prev" class="std-button secondary small" '+(page===1?'disabled':'')+'>上一页</button>　'+page+' / '+max+'　<button id="smart-next" class="std-button secondary small" '+(page===max?'disabled':'')+'>下一页</button></span>';
  $('#smart-prev').onclick=()=>{page--;renderRows()};$('#smart-next').onclick=()=>{page++;renderRows()}
@@ -487,8 +546,8 @@ function renderRule(){
  $('#smart-notes').innerHTML=(f.notes.length||f.d.warnings.length)?'<details><summary>原表备注与其他未识别内容（'+(f.notes.length+f.d.warnings.length)+' 项）</summary>'+f.notes.map(x=>'<p>'+esc(x)+'</p>').join('')+f.d.warnings.map(x=>'<p>'+esc(x.message)+'</p>').join('')+'<p>未识别内容不生成计费规则。</p></details>':'';
 }
 function update(){
- let f=cur(),es=issues(f),ok=!es.length;
- $('#smart-issue').textContent=ok?'校验通过':es.length+' 项待确认';$('#smart-issue').className='std-badge '+(ok?'good':'');
+ let f=cur(),es=issues(f),ok=!es.length&&!f?.badCount;
+ $('#smart-issue').textContent=ok?'校验通过':(es.length||f?.badCount||0)+' 项待确认';$('#smart-issue').className='std-badge '+(ok?'good':'');
 }
 
 // Other fees are quotation-level records, not freight route rows.
@@ -524,11 +583,13 @@ function wireFees(){for(let k of ['peak','micro','insure'])$('#fee-'+k+'-toggle'
 
 function save(mode){
  if(mode!=='approve'&&mode!=='later')return;
- let selected=selectedQuotes();if(!selected.length){toast('请选择至少一份配送报价');return}
+ let selected=selectedQuotes();if(!selected.length){toast('请选择至少一组配送明细');return}
  if(!selectedCarriers().length){toast('请选择至少一家物流公司');return}
- for(let f of selected){let pending=issues(f);if(pending.length){setSheet(data.indexOf(f));toast(f.s.name+'：'+pending[0]);return}}
+ for(let f of selected){let pending=issues(f);if(!pending.length&&checkRates(f).bad.size)pending.push("请处理红色标记的线路");if(pending.length){setSheet(data.indexOf(f));toast(f.s.name+'：'+pending[0]);return}}
  let fees=feeErrors();if(fees.length){toast(fees[0]);return}
  let stamp=Date.now();let quotes=selected.map((f,i)=>{let rs=ruleList(f),p=f.product||$('#std-product').value;return {id:'CR-'+stamp+'-'+i,name:selectedCarriers().join('、')+' · '+p+' · '+(f.title||f.s.name)+' 报价',carrier:selectedCarriers().join('、'),carriers:selectedCarriers(),productType:p,validFrom:$('#std-from').value,validTo:$('#std-to').value,status:mode==='approve'?'审批中':'待发起审批',approvalSubmittedAt:mode==='approve'?new Date().toISOString():null,pricingMode:f.displayMode||modes[f.d.type],factor:factorFor(f),factorUnit:f.d.type==='flat'?'':unitDisplay(f,'measure'),priceUnit:unitDisplay(f,'unit'),source:fileName,sheet:f.s.name,boundary:f.boundary,rounding:f.round,weightScope:f.scope,reverseMatch:f.reverse,headers:['发货地','目的地','计费方式','方向','区间起始','区间结束','价格','首重重量','首重价格','续重价格','价格单位','计量单位'],mappings:[{index:0,role:'origin'},{index:1,role:'destination'}],rows:rs.map(r=>[r.origin,r.destination,r.type,r.direction||'',r.start??'',r.end??'',r.price??'',r.firstWeight??'',r.firstPrice??'',r.extraPrice??'',r.unit,r.measure]),rules:rs,routeCount:f.rows.length,feeQuotes:feeQuotes(),matchPriority:'全国优先',sameNameLevel:'省级优先',onEffectiveConflict:'新报价覆盖旧报价'}});
+ let parts=quotes.map((q,i)=>({title:selected[i].title||q.sheet,productType:q.productType,pricingMode:q.pricingMode,factor:q.factor,factorUnit:q.factorUnit,priceUnit:q.priceUnit,boundary:q.boundary,rounding:q.rounding,weightScope:q.weightScope,reverseMatch:q.reverseMatch,rules:q.rules,routeCount:q.routeCount}));
+ let root=quotes[0];root.parts=parts;root.productType=[...new Set(parts.map(p=>p.productType))].join('、');root.routeCount=parts.reduce((s,p)=>s+p.routeCount,0);root.name=root.carrier+' · '+root.productType+' 报价';delete root.rules;delete root.rows;quotes=[root];
  try{let key='tms.carrier.ratecards.standard.v1',arr=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(arr))arr=[];arr.unshift(...quotes);localStorage.setItem(key,JSON.stringify(arr))}catch(e){toast('报价保存失败：浏览器本地存储容量不足时，请先导出明细；生产版需后端保存。');return}
  $('#std-page-status').textContent=quotes[0].status;$('#std-page-status').className='std-status ready';
  location.href='报价管理与审批.html?quote='+encodeURIComponent(quotes[0].id);
