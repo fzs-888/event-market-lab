@@ -1,37 +1,72 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-31T01:54:34.685147+00:00",
+  "checkedAt": "2026-12-31T09:18:12.945209+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T01:54:34.685147+00:00",
+      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
       "count": 15
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T01:54:34.685147+00:00",
+      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
       "count": 30
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2026-12-31T01:54:34.685147+00:00",
+      "lastSuccessAt": "2026-12-31T09:18:12.945209+00:00",
       "count": 1
     }
   },
   "items": [
     {
       "source": "Cointelegraph",
-      "title": "US agencies name cryptographic algorithms at risk from AI advances",
-      "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T23:26:58+00:00",
-      "firstSeenAt": "2026-12-31T01:54:34.685147+00:00"
+      "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+      "url": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T08:38:29+00:00",
+      "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out",
+      "url": "https://www.coindesk.com/markets/2026/12/31/u-s-agencies-led-by-nsa-call-for-urgent-post-quantum-upgrade-as-older-encryption-faces-faster-phase-out",
+      "publishedAt": "2026-12-31T07:29:15+00:00",
+      "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
     },
     {
       "source": "Cointelegraph",
       "title": "Here’s what happened in crypto today",
       "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T22:19:54+00:00",
+      "publishedAt": "2026-12-31T06:00:00+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+      "url": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T05:09:07+00:00",
+      "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+      "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show",
+      "publishedAt": "2026-12-31T04:39:51+00:00",
+      "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+      "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-31T02:14:05+00:00",
+      "firstSeenAt": "2026-12-31T09:18:12.945209+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "NSA names cryptographic algorithms at risk from AI advances",
+      "url": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2026-12-30T23:26:58+00:00",
+      "firstSeenAt": "2026-12-31T01:54:34.685147+00:00"
     },
     {
       "source": "Cointelegraph",
@@ -577,69 +612,6 @@
       "title": "GOPAX partially resumes crypto deposits and withdrawals after 52-day halt",
       "url": "https://cointelegraph.com/news/gopax-resumes-crypto-deposits-withdrawals-52-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-28T10:02:14+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Defunct exchange Mt. Gox moves $1.6 billion in bitcoin, ending six-months of inactivity",
-      "url": "https://www.coindesk.com/markets/2026/12/28/mt-gox-wallets-move-usd1-6-billion-in-btc-ending-six-months-of-inactivity",
-      "publishedAt": "2026-12-28T08:35:30+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "China warns of crypto mining malware targeting AI developers",
-      "url": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T08:33:45+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "U.S. launches military strike on Cuba. Bitcoin and gold drop",
-      "url": "https://www.coindesk.com/markets/2026/12/28/u-s-attacks-cuba-bitcoin-and-gold-drop",
-      "publishedAt": "2026-12-28T07:54:30+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Trump names America's most dangerous enemy, and it's the same one early bitcoiners fought",
-      "url": "https://www.coindesk.com/markets/2026/12/28/trump-names-america-s-most-dangerous-enemy-and-it-s-the-same-one-early-bitcoiners-fought",
-      "publishedAt": "2026-12-28T07:07:51+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "It's almost 2027, and XRP bulls still haven't solved the 2017 problem",
-      "url": "https://www.coindesk.com/markets/2026/12/28/it-s-almost-2027-and-xrp-bulls-still-haven-t-solved-the-2017-problem",
-      "publishedAt": "2026-12-28T05:31:28+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Bitcoin mining difficulty heads for its first annual decline since its 2009 launch",
-      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-mining-difficulty-heads-for-its-first-annual-decline-since-its-2009-launch",
-      "publishedAt": "2026-12-28T05:08:50+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
-      "url": "https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T04:50:19+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Bitcoin slips under $48,500 as Trump clears way for China chip curbs",
-      "url": "https://www.coindesk.com/markets/2026/12/28/bitcoin-slips-under-usd48-500-as-trump-clears-way-for-china-chip-curbs",
-      "publishedAt": "2026-12-28T04:04:25+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-      "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-28T03:28:24+00:00",
       "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     }
   ]
