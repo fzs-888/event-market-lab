@@ -1,24 +1,31 @@
 {
   "schema": 1,
-  "checkedAt": "2027-01-02T00:40:46.521474+00:00",
+  "checkedAt": "2027-01-02T07:16:14.052905+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T00:40:46.521474+00:00",
+      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
       "count": 15
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T00:40:46.521474+00:00",
+      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
       "count": 30
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T00:40:46.521474+00:00",
+      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
       "count": 1
     }
   },
   "items": [
+    {
+      "source": "CoinDesk",
+      "title": "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran",
+      "url": "https://www.coindesk.com/markets/2027/01/01/bitcoin-sinks-to-usd47-000-as-u-s-unleashes-fresh-attacks-on-iran",
+      "publishedAt": "2027-01-02T02:25:08+00:00",
+      "firstSeenAt": "2027-01-02T07:16:14.052905+00:00"
+    },
     {
       "source": "Cointelegraph",
       "title": "Where crypto’s biggest predictions went wrong in 2026",
@@ -375,48 +382,6 @@
       "url": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2026-12-30T07:44:17+00:00",
       "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "India names CoinSwitch in $5 billion crypto foreign exchange investigation",
-      "url": "https://www.coindesk.com/policy/2026/12/30/india-names-coinswitch-in-usd5-billion-crypto-foreign-exchange-investigation",
-      "publishedAt": "2026-12-30T06:01:00+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Here's how bitcoin and XRP bear markets keep getting deeper",
-      "url": "https://www.coindesk.com/markets/2026/12/30/here-s-how-bitcoin-and-xrp-bear-markets-have-become-progressively-worse",
-      "publishedAt": "2026-12-30T05:47:16+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup",
-      "url": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
-      "publishedAt": "2026-12-30T05:04:37+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%",
-      "url": "https://www.coindesk.com/markets/2026/12/30/bitcoin-slips-under-usd48-000-with-gold-as-cuba-fears-lift-yields-zec-jumps-7",
-      "publishedAt": "2026-12-30T04:50:01+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
-      "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T03:58:16+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
-      "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T01:54:18+00:00",
-      "firstSeenAt": "2026-12-30T07:11:08.183334+00:00"
     }
   ]
 }
