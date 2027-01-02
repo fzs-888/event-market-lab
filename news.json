@@ -1,24 +1,59 @@
 {
   "schema": 1,
-  "checkedAt": "2027-01-02T07:16:14.052905+00:00",
+  "checkedAt": "2027-01-02T14:40:48.834131+00:00",
   "sources": {
     "CoinDesk": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
-      "count": 15
+      "lastSuccessAt": "2027-01-02T14:40:48.834131+00:00",
+      "count": 14
     },
     "Cointelegraph": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
-      "count": 30
+      "lastSuccessAt": "2027-01-02T14:40:48.834131+00:00",
+      "count": 27
     },
     "Federal Reserve": {
       "ok": true,
-      "lastSuccessAt": "2027-01-02T07:16:14.052905+00:00",
+      "lastSuccessAt": "2027-01-02T14:40:48.834131+00:00",
       "count": 1
     }
   },
   "items": [
+    {
+      "source": "Cointelegraph",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-02T13:53:00+00:00",
+      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
+    },
+    {
+      "source": "CoinDesk",
+      "title": "Oil surges 10% in weekend trading as U.S., Israel attack Iran",
+      "url": "https://www.coindesk.com/markets/2027/01/02/oil-surges-10-in-weekend-trading-on-hyperliquid-as-u-s-israel-attack-iran",
+      "publishedAt": "2027-01-02T13:47:43+00:00",
+      "firstSeenAt": "2027-01-02T14:40:48.834131+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "Washington judge holds Kalshi in contempt, levies fines for breaching betting injunction",
+      "url": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-02T13:38:00+00:00",
+      "firstSeenAt": "2027-01-02T14:40:48.834131+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+      "url": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-02T08:51:00+00:00",
+      "firstSeenAt": "2027-01-02T14:40:48.834131+00:00"
+    },
+    {
+      "source": "Cointelegraph",
+      "title": "China proposes AI law requiring companies to keep systems under control",
+      "url": "https://cointelegraph.com/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "publishedAt": "2027-01-02T07:31:00+00:00",
+      "firstSeenAt": "2027-01-02T14:40:48.834131+00:00"
+    },
     {
       "source": "CoinDesk",
       "title": "Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran",
@@ -60,13 +95,6 @@
       "url": "https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
       "publishedAt": "2027-01-01T13:33:03+00:00",
       "firstSeenAt": "2027-01-01T19:06:01.947812+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2027-01-01T13:31:03+00:00",
-      "firstSeenAt": "2026-12-29T11:13:13.730570+00:00"
     },
     {
       "source": "Cointelegraph",
@@ -284,104 +312,6 @@
       "url": "https://www.coindesk.com/coindesk-indices/2026/12/30/crypto-long-and-short-10-crypto-predictions-for-2027-and-a-report-card-for-2026",
       "publishedAt": "2026-12-30T15:00:53+00:00",
       "firstSeenAt": "2026-12-30T21:30:30.372520+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
-      "url": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T13:48:57+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
-      "url": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T13:07:52+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
-      "url": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T13:03:00+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Bittensor founder pledges to repay users after reported $36 million TAO hack",
-      "url": "https://www.coindesk.com/tech/2026/12/30/bittensor-founder-pledges-to-repay-users-after-reported-usd36-million-tao-hack",
-      "publishedAt": "2026-12-30T13:01:01+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms",
-      "url": "https://www.coindesk.com/policy/2026/12/30/crypto-exchanges-warn-european-users-of-trading-withdrawal-restrictions-as-tax-deadline-looms",
-      "publishedAt": "2026-12-30T11:55:26+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
-      "url": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T11:44:23+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Three ways crypto could deepen its ties with Wall Street in 2027",
-      "url": "https://cointelegraph.com/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T11:00:00+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play",
-      "url": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T10:25:56+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "South Korea blocks Naver’s $11.3 billion takeover of crypto exchange Upbit’s parent",
-      "url": "https://www.coindesk.com/business/2026/12/30/south-korea-blocks-naver-s-usd11-3-billion-takeover-of-crypto-exchange-upbit-s-parent",
-      "publishedAt": "2026-12-30T10:15:47+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "Venice’s AI token, VVV, extends December gains to nearly 60% as AI sales fund buybacks",
-      "url": "https://www.coindesk.com/markets/2026/12/30/venice-s-ai-token-vvv-extends-december-gains-to-nearly-60-as-ai-sales-fund-buybacks",
-      "publishedAt": "2026-12-30T10:14:59+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "Bittensor stops producing blocks amid suspected crypto exploit",
-      "url": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T10:01:06+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "CoinDesk",
-      "title": "GitHub user asks XRP Ledger Foundation to clarify rules for trusted validators",
-      "url": "https://www.coindesk.com/markets/2026/12/30/a-top-xrp-ledger-official-faces-an-ethics-push-over-his-links-to-bot-plagued-trading-apps",
-      "publishedAt": "2026-12-30T09:18:02+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
-      "url": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T08:09:35+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
-    },
-    {
-      "source": "Cointelegraph",
-      "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
-      "url": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "publishedAt": "2026-12-30T07:44:17+00:00",
-      "firstSeenAt": "2026-12-30T15:20:10.658838+00:00"
     }
   ]
 }
